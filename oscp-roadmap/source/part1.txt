@@ -1,0 +1,195 @@
+# Foundations | Linux, networking and Python, from zero | A log analyzer and a small network inventory tool, both tested and on GitHub
+## Linux: first steps
+L|Set up your workspace|Make free accounts on pwn.college and GitHub. Create a private repo called security-notes with one Markdown file per week.|The first pwn.college challenge is solved and your notes repo exists.|pc:linux-luminarium/hello GitHub=https://github.com/
+L|Commands and arguments|Work through the commands module in the browser terminal.|You can list, read, copy, move and delete files without looking anything up.|pc:linux-luminarium/commands pc:linux-luminarium/paths
+L|Manuals and finding help|Learn man, --help and searching inside a manual page.|You answered three questions about ls using only its manual.|pc:linux-luminarium/man
+L|File globbing|Practise matching many files with one pattern.|The module is finished and you noted what *, ? and [] match.|pc:linux-luminarium/globbing
+M|Week review|Play Bandit levels 0 to 3, then write a one-page command cheat sheet in your own words.|Bandit level 3 is reached and the cheat sheet is committed.|otw:bandit/bandit0 otw:bandit/bandit1 otw:bandit/bandit2 otw:bandit/bandit3
+## Linux: data and permissions
+L|Pipes and redirection|Connect commands together and save their output.|You can explain stdin, stdout and stderr.|pc:linux-luminarium/piping
+L|Variables and the shell|Learn shell variables, quoting and command substitution.|You wrote a two-line script that greets the current user.|pc:linux-luminarium/variables pc:linux-luminarium/data
+L|Processes|List, pause, resume and stop processes.|You can find a process by name and explain what a PID is.|pc:linux-luminarium/processes
+L|Permissions|Read and change file permissions, including setuid.|You can translate rwxr-x--- to numbers and explain why setuid is risky.|pc:linux-luminarium/permissions
+M|Week review|Play Bandit levels 4 to 8. For each, write which command solved it and why.|Bandit level 8 is reached.|otw:bandit/bandit4 otw:bandit/bandit5 otw:bandit/bandit6 otw:bandit/bandit7 otw:bandit/bandit8
+## Linux: users, scripts and SSH
+L|Users and sudo|Learn how accounts, groups and sudo fit together.|You can explain what /etc/passwd and /etc/shadow store.|pc:linux-luminarium/users
+L|Chaining and scripts|Combine commands with &&, || and small scripts.|You wrote a script that backs up a folder with today's date.|pc:linux-luminarium/chaining
+L|Shell tools|Do the shell and scripting lectures from the MIT Missing Semester.|You did at least two of the exercises.|MIT Missing Semester=https://missing.csail.mit.edu/2026/course-shell/
+L|Encodings and archives|Play Bandit levels 9 to 12, which cover text filters, base64 and compression.|Bandit level 12 is reached.|otw:bandit/bandit9 otw:bandit/bandit10 otw:bandit/bandit11 otw:bandit/bandit12 CyberChef=https://gchq.github.io/CyberChef/
+M|Week review: SSH keys|Play Bandit levels 13 to 16, then create an SSH key and use it for GitHub.|You pushed to GitHub over SSH.|otw:bandit/bandit13 otw:bandit/bandit14 otw:bandit/bandit15 otw:bandit/bandit16
+## Networking: how data moves
+L|A packet's journey|Read the first half of the Packet Traveling series.|You can explain the difference between a MAC and an IP address.|Packet Traveling=https://www.practicalnetworking.net/series/packet-traveling/packet-traveling/
+L|Switches, routers and ARP|Finish the Packet Traveling series and draw a packet going from your Mac to a website.|Your drawing shows ARP, the default gateway and the router.|Packet Traveling=https://www.practicalnetworking.net/series/packet-traveling/packet-traveling/
+L|Subnetting|Start Subnetting Mastery and solve ten practice problems.|You can work out the network and broadcast address of a /26.|Subnetting Mastery=https://www.practicalnetworking.net/stand-alone/subnetting-mastery/
+L|DNS by experiment|Read the DNS comic, then create and break records in Mess With DNS.|You can explain A, CNAME, MX and TXT records.|How DNS works=https://dnsimple.com/comics/how-dns-works/ Mess With DNS=https://messwithdns.net/
+M|Week review: read real packets|Install Wireshark and capture yourself loading one website. Find the DNS lookup and the TCP handshake.|You have an annotated screenshot of SYN, SYN-ACK and ACK.|Wireshark guide=https://www.wireshark.org/docs/wsug_html_chunked/
+## Networking: HTTP, TLS and scanning
+L|HTTP|Read MDN's overview, then watch your own browser's Network tab.|You can explain methods, status codes, headers and cookies.|MDN: HTTP overview=https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview
+L|HTTPS|Read the HTTPS comic, then follow a TLS 1.3 connection byte by byte.|You can say what a certificate proves and what it does not.|How HTTPS works=https://dnsimple.com/comics/how-https-works/ TLS 1.3 illustrated=https://tls13.xargs.org/
+L|Sockets in Python|Follow the socket guide and write a tiny echo server and client.|Your client gets its own message back.|Python socket guide=https://docs.python.org/3/howto/sockets.html
+R|Seeing what is exposed|Run a web server container on your own Mac and scan only localhost with Nmap.|You can explain open, closed and filtered ports.|Nmap manual=https://nmap.org/book/man.html Docker: learn=https://docs.docker.com/learn/
+B|Week review: map your own machine|List every listening port on your Mac. Decide which are needed and turn off one that is not.|You have a before and after list with a reason for each port.|Nmap manual=https://nmap.org/book/man.html
+## Python: solid basics
+L|Exceptions and functions|Do CS50P weeks 0 and 3 quickly, focusing on exceptions.|One problem from each week is solved.|CS50P week 0=https://cs50.harvard.edu/python/weeks/0/ CS50P week 3=https://cs50.harvard.edu/python/weeks/3/
+L|Libraries and APIs|Do CS50P week 4 and call one public JSON API.|Your script prints one value from the API.|CS50P week 4=https://cs50.harvard.edu/python/weeks/4/ Requests quickstart=https://requests.readthedocs.io/en/latest/user/quickstart/
+L|Testing|Do CS50P week 5 and write three pytest tests.|All three tests pass, and one fails when you break the code.|CS50P week 5=https://cs50.harvard.edu/python/weeks/5/ pytest=https://docs.pytest.org/en/stable/getting-started.html
+L|Files and regular expressions|Do CS50P weeks 6 and 7.|You can extract every IP address from a text file.|CS50P week 6=https://cs50.harvard.edu/python/weeks/6/ CS50P week 7=https://cs50.harvard.edu/python/weeks/7/
+M|Week review: classes|Do CS50P week 8, then rewrite an old LeetCode solution cleanly with type hints and tests.|The rewrite is committed with tests.|CS50P week 8=https://cs50.harvard.edu/python/weeks/8/
+## Project 1: log analyzer
+M|Plan and parse|Write a parser that turns web server log lines into Python objects.|It parses a 20-line sample with no errors.|argparse=https://docs.python.org/3/library/argparse.html
+M|Count and summarise|Report top IPs, top paths and error rates.|One command prints a readable summary.|argparse=https://docs.python.org/3/library/argparse.html
+B|Spot suspicious activity|Flag many failed logins from one IP and requests for many missing pages.|It flags your planted bad lines and ignores normal ones.|owasp:Logging
+M|Test it properly|Add tests for broken lines, empty files and huge files.|Tests pass and cover bad input.|pytest=https://docs.pytest.org/en/stable/getting-started.html
+M|Publish it|Write a README with a sample run, the detection logic and its limits.|A stranger could run it from the README.|Git practice=https://learngitbranching.js.org/
+## Project 2: network inventory tool
+M|Check one port|Write a function that checks whether a TCP port on localhost is open, with a timeout.|It is right for one open and one closed port.|Python socket guide=https://docs.python.org/3/howto/sockets.html
+M|Make it fast|Use asyncio to check many ports, with a limit on simultaneous connections.|1,000 localhost ports finish quickly and correctly.|asyncio streams=https://docs.python.org/3/library/asyncio-stream.html
+M|Add guard rails|Make the tool refuse any address outside an allow-list file.|Scanning an unlisted address stops with a clear message.|argparse=https://docs.python.org/3/library/argparse.html
+B|Turn it into a defence tool|Save a baseline and report anything newly open since last time.|It alerts when you start a new container.|Docker: learn=https://docs.docker.com/learn/
+M|Publish it|Add tests, a README and a clear legal-use section.|The repo is public and tidy.|pytest=https://docs.pytest.org/en/stable/getting-started.html
+## How security people think
+L|Risk, threat and vulnerability|Read the NIST Cybersecurity Framework overview and note its six functions.|You can define risk with an example from your own project.|NIST CSF=https://www.nist.gov/cyberframework
+L|How vulnerabilities are scored|Read the CVSS 4.0 base metrics and the EPSS introduction.|You can explain why a high CVSS score is not always urgent.|CVSS 4.0=https://www.first.org/cvss/v4.0/specification-document EPSS=https://www.first.org/epss/
+L|What gets exploited|Browse the CISA list and research three entries that affect software you know.|You wrote two sentences on each.|CISA KEV=https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+L|A shared language for attacks|Explore ATT&CK tactics, and its getting-started resources.|You can explain tactic, technique and procedure.|ATT&CK=https://attack.mitre.org/ Resources=https://attack.mitre.org/resources/
+B|Week review: protect yourself|Turn on multi-factor login everywhere, use a password manager, and check your backups.|All your important accounts use MFA.|owasp:Multifactor_Authentication
+## Catch-up and checkpoint
+L|Catch-up day|Finish anything you skipped. If nothing, play Bandit levels 17 to 20.|Nothing is left open from weeks 1 to 9.|otw:bandit/bandit17 otw:bandit/bandit18 otw:bandit/bandit19 otw:bandit/bandit20
+L|Terminal comfort|Learn tmux basics and one text editor well.|You can split the terminal and edit without a mouse.|pc:linux-luminarium/terminal-multiplexing
+R|More Bandit|Play Bandit levels 21 to 25, which cover scheduled jobs and scripting.|Bandit level 25 is reached.|otw:bandit/bandit21 otw:bandit/bandit22 otw:bandit/bandit23 otw:bandit/bandit24 otw:bandit/bandit25
+L|Explain it simply|Without notes, write what happens from typing a URL to seeing the page.|Your page covers DNS, TCP, TLS, HTTP and rendering.|MDN: HTTP overview=https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview
+M|Checkpoint 1|Score yourself 0 to 2 on Linux, networking, HTTP, Python and Git. Re-do one day for anything at 0.|Every score is 1 or higher.|Notes repo=https://github.com/
+# Web security | Find web flaws in labs, then write the code that prevents them | A security review and fixes for one of your own JavaScript projects
+## Tools and access control
+L|Burp Suite|Install the free Community edition and intercept a request to a lab.|You can send one request to Repeater and change it.|Burp: getting started=https://portswigger.net/burp/documentation/desktop/getting-started
+L|The OWASP Top 10|Read the 2025 list and match each item to something you have built.|You have one example for each of the ten.|OWASP Top 10=https://top10.owasp.org/2025/
+R|Broken access control|Read the topic, then do the two admin page labs.|Both labs are solved.|Read: Unprotected functionality=https://portswigger.net/web-security/access-control#2B86324A38656A397CA7B5C56EDC619C ps:unprotected-admin-functionality ps:unprotected-admin-functionality-with-unpredictable-url
+R|Accessing other people's data|Do the three labs on changing identifiers.|All three are solved and you can define IDOR.|Read: Horizontal privilege escalation=https://portswigger.net/web-security/access-control#32497DA2008417AED31915AF869585B0 ps:user-id-controlled-by-request-parameter ps:user-id-controlled-by-request-parameter-with-unpredictable-user-ids ps:insecure-direct-object-references
+B|Fix access control|Write Express middleware that checks ownership on every request, and test it.|A test proves user A cannot read user B's record.|owasp:Authorization
+## SQL injection
+R|First SQL injection|Read the topic and do the first two labs.|You can explain why joining strings into SQL is unsafe.|Read: Retrieving hidden data=https://portswigger.net/web-security/sql-injection#AC218C86FE25180B642A5EABD7F21A27 Read: Subverting application logic=https://portswigger.net/web-security/sql-injection#C228DC35A0860B89B87728F454CA7E06 ps:retrieve-hidden-data ps:login-bypass
+R|Reading other tables|Do the union labs in order.|You can explain why column counts matter.|Read: Determining the number of columns required=https://portswigger.net/web-security/sql-injection/union-attacks#3D64915DC76F7B5964D74ED50F145F86 ps:determine-number-of-columns ps:find-column-containing-text ps:retrieve-data-from-other-tables
+R|When nothing is shown|Do two blind injection labs.|You can explain how a yes or no answer leaks data.|Read: Exploiting blind SQL injection by triggering conditional responses=https://portswigger.net/web-security/sql-injection/blind#23783E879D00890B1E6C5535CB95AFFB ps:blind/lab-conditional-responses ps:time-delays
+B|Fix SQL injection|Build a small Node login with a vulnerable query, fix it with parameters, and add a test.|The test fails on the old code and passes on the new.|owasp:SQL_Injection_Prevention owasp:Query_Parameterization
+R|NoSQL injection|Do two labs, then note how the fix differs from SQL.|Both are solved.|Read: Types of NoSQL injection=https://portswigger.net/web-security/nosql-injection#DD3BBFDDC5ECEA0BD2A8053B1EF2EFED ps:nosql-injection-detection ps:nosql-injection-bypass-authentication
+## Cross-site scripting
+R|Reflected and stored XSS|Read the topic and do the two basic labs.|You can explain the difference between the two.|Read: Reflected cross-site scripting=https://portswigger.net/web-security/cross-site-scripting#reflected-cross-site-scripting Read: Stored cross-site scripting=https://portswigger.net/web-security/cross-site-scripting#stored-cross-site-scripting ps:reflected/lab-html-context-nothing-encoded ps:stored/lab-html-context-nothing-encoded
+R|DOM XSS|Do three labs that follow data from a source to a sink.|You can name three dangerous sinks.|Read: How to test for DOM-based cross-site scripting=https://portswigger.net/web-security/cross-site-scripting/dom-based#how-to-test-for-dom-based-cross-site-scripting ps:document-write-sink ps:innerhtml-sink ps:jquery-href-attribute-sink
+R|Context matters|Do three labs where the input lands in attributes and scripts.|You can explain why one encoding does not fit every place.|Read: XSS in HTML tag attributes=https://portswigger.net/web-security/cross-site-scripting/contexts#xss-in-html-tag-attributes Read: XSS into JavaScript=https://portswigger.net/web-security/cross-site-scripting/contexts#xss-into-javascript ps:attribute-angle-brackets-html-encoded ps:contexts/lab-href-attribute-double-quotes-html-encoded ps:javascript-string-angle-brackets-html-encoded
+B|Fix XSS|Search one of your JS projects for innerHTML and similar sinks, and replace them safely.|Every unsafe sink is fixed or justified in a comment.|owasp:Cross_Site_Scripting_Prevention owasp:DOM_based_XSS_Prevention
+B|Content Security Policy|Add a strict policy to the project and fix what breaks.|The app works with no unsafe-inline scripts.|MDN: CSP=https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP owasp:Content_Security_Policy
+## Login and sessions
+R|Password login flaws|Do two labs on username enumeration.|You can explain how small differences leak accounts.|Read: Username enumeration=https://portswigger.net/web-security/authentication/password-based#8370E0EC76B027B30C7F6B9F803E5005 ps:username-enumeration-via-different-responses ps:username-enumeration-via-subtly-different-responses
+R|Two-factor flaws|Do two labs where the second step is checked badly.|Both are solved.|Read: Bypassing two-factor authentication=https://portswigger.net/web-security/authentication/multi-factor#341355F85FB1270A260DA4883394E3A4 ps:2fa-simple-bypass ps:2fa-broken-logic
+R|Password reset flaws|Do the reset lab and the stay-logged-in cookie lab.|You can list four rules for a safe reset link.|Read: Resetting user passwords=https://portswigger.net/web-security/authentication/other-mechanisms#BEE02756694BE0A30739E198BE821080 ps:password-reset-broken-logic ps:brute-forcing-a-stay-logged-in-cookie
+B|Build login properly|Build password login with strong hashing, rate limiting and generic errors.|Tests cover lockout and identical error messages.|owasp:Authentication owasp:Password_Storage
+B|Build sessions properly|Add secure cookies, rotation at login and real logout.|An old session cookie fails after logout.|owasp:Session_Management
+## Requests the user did not intend
+R|CSRF|Read the topic and do three labs.|You can explain why the browser sends cookies.|Read: How does CSRF work?=https://portswigger.net/web-security/csrf#FF84A57D1944422E4766E6F8A7BFE481 ps:csrf/lab-no-defenses ps:token-validation-depends-on-request-method ps:token-not-tied-to-user-session
+R|SameSite cookies|Do the SameSite bypass lab.|You can compare Strict, Lax and None.|Read: How does SameSite work?=https://portswigger.net/web-security/csrf/bypassing-samesite-restrictions#BFC0EFC88CCA0CB42E67A37EEA938803 ps:samesite-lax-bypass-via-method-override
+R|CORS|Do two labs on trusting the wrong origins.|You can explain what CORS does and does not protect.|Read: Server-generated ACAO header from client-specified Origin header=https://portswigger.net/web-security/cors#18035EA42F127E96E6EEE737E4E02236 ps:basic-origin-reflection-attack ps:null-origin-whitelisted-attack
+R|Clickjacking|Do two labs, then add frame protection to your own app.|Your app refuses to load in a frame.|Read: How to construct a basic clickjacking attack=https://portswigger.net/web-security/clickjacking#443EA83CD44C9BC5B2A0C8C9C648705F ps:basic-csrf-protected ps:prefilled-form-input
+B|Fix cross-site issues|Add CSRF protection, SameSite cookies and strict CORS to your Node app.|Tests prove a cross-site request is rejected.|owasp:Cross-Site_Request_Forgery_Prevention owasp:HTTP_Headers
+## Server-side flaws
+R|Path traversal|Read the topic and do three labs.|You can explain why filtering ../ is not enough.|Read: Common obstacles to exploiting path traversal vulnerabilities=https://portswigger.net/web-security/file-path-traversal#32B7EF0938E6D35F3700BD6A43527ED7 ps:file-path-traversal/lab-simple ps:sequences-stripped-non-recursively ps:validate-start-of-path
+R|Command injection|Do two labs.|You can name a safe alternative to running a shell command.|Read: Injecting OS commands=https://portswigger.net/web-security/os-command-injection#C8EBDDF478D0E5C2C9C015F094C08018 ps:os-command-injection/lab-simple ps:blind-time-delays
+R|File upload|Do three labs on weak upload checks.|You can list five checks for a safe upload.|Read: What are file upload vulnerabilities?=https://portswigger.net/web-security/file-upload#D783559E359BB6EC29FA82A7191BC676 ps:file-upload-remote-code-execution-via-web-shell-upload ps:file-upload-web-shell-upload-via-content-type-restriction-bypass ps:file-upload-web-shell-upload-via-path-traversal
+B|Fix file handling|Build an upload endpoint that checks type and size, renames files and stores them outside the web root.|Your tests reject a renamed script and a huge file.|owasp:File_Upload owasp:Input_Validation
+B|Replace shell calls|Write a Node endpoint that calls a program safely, with an allow-list.|Special characters in input have no effect.|owasp:OS_Command_Injection_Defense owasp:Nodejs_Security
+## SSRF and XML
+R|SSRF|Read the topic and do two labs.|You can explain why the server is a useful middleman.|Read: SSRF attacks against the server=https://portswigger.net/web-security/ssrf#436028183561A17E1875B0DD79536D05 ps:basic-ssrf-against-localhost ps:basic-ssrf-against-backend-system
+R|Weak SSRF filters|Do the blacklist and open redirect labs.|You can explain why blocklists fail.|Read: Circumventing common SSRF defenses=https://portswigger.net/web-security/ssrf#E569B87E6B88D63C4F7CFCAFCAEE30BE ps:ssrf-with-blacklist-filter ps:ssrf-filter-bypass-via-open-redirection
+B|Fix SSRF|Write a URL fetcher that resolves the address, blocks private ranges and refuses redirects.|Tests block localhost, private IPs and redirects.|owasp:Server_Side_Request_Forgery_Prevention
+R|XML external entities|Do two labs.|You can say which parser setting causes the problem.|Read: Exploiting XXE to retrieve files=https://portswigger.net/web-security/xxe#exploiting-xxe-to-retrieve-files ps:exploiting-xxe-to-retrieve-files ps:exploiting-xxe-to-perform-ssrf
+B|Fix XML parsing|Configure one Python and one Node XML parser safely.|A file-reading test document returns nothing.|owasp:XML_External_Entity_Prevention
+## APIs and business logic
+R|API testing|Read the topic and do three labs.|You can explain mass assignment.|Read: API recon=https://portswigger.net/web-security/api-testing#05287D4E0692FECA299F611395B50D40 Read: Mass assignment vulnerabilities=https://portswigger.net/web-security/api-testing#14C8F8E6E355B1101784F9B41B55D453 ps:exploiting-api-endpoint-using-documentation ps:exploiting-unused-api-endpoint ps:exploiting-mass-assignment-vulnerability
+L|OWASP API risks|Read the API project and compare it with the web Top 10.|You wrote down three risks that are special to APIs.|OWASP API Security=https://owasp.org/projects/api-security-project owasp:REST_Security
+R|Business logic flaws|Do three labs about bad assumptions.|You can explain why scanners miss these.|Read: How do business logic vulnerabilities arise?=https://portswigger.net/web-security/logic-flaws#how-do-business-logic-vulnerabilities-arise ps:logic-flaws-excessive-trust-in-client-side-controls ps:logic-flaws-high-level ps:logic-flaws-flawed-enforcement-of-business-rules
+R|Race conditions|Read the topic and do the limit overrun lab.|You can draw the timing gap.|Read: Limit overrun race conditions=https://portswigger.net/web-security/race-conditions#49054CD54C1754241233C462BA95B032 ps:race-conditions-limit-overrun
+B|Fix logic and races|Build a coupon endpoint that cannot be used twice, even with parallel requests.|Fifty parallel requests redeem it once.|owasp:Abuse_Case owasp:Transaction_Authorization
+## Tokens and modern APIs
+R|JSON Web Tokens|Do three labs.|You can explain signature, header and claims.|Read: Exploiting flawed JWT signature verification=https://portswigger.net/web-security/jwt#exploiting-flawed-jwt-signature-verification ps:jwt-authentication-bypass-via-unverified-signature ps:jwt-authentication-bypass-via-flawed-signature-verification ps:jwt-authentication-bypass-via-weak-signing-key
+B|Verify tokens properly|Write token checks with a fixed algorithm, expiry, issuer and audience.|Four different bad tokens are rejected in tests.|owasp:JSON_Web_Token_for_Java JWT debugger=https://www.jwt.io/
+R|OAuth|Read the topic slowly and do two labs.|You can draw the authorization code flow.|Read: How does OAuth 2.0 work?=https://portswigger.net/web-security/oauth#how-does-oauth-2-0-work Read: Improper implementation of the implicit grant type=https://portswigger.net/web-security/oauth#improper-implementation-of-the-implicit-grant-type ps:oauth-authentication-bypass-via-oauth-implicit-flow ps:oauth-forced-oauth-profile-linking
+B|OAuth done right|Read the current best practice and write a ten-point review checklist.|The checklist covers PKCE, state and redirect URIs.|RFC 9700=https://www.rfc-editor.org/info/rfc9700/ owasp:OAuth2
+R|GraphQL|Do two labs, then note how to limit query depth.|Both are solved.|Read: Discovering schema information=https://portswigger.net/web-security/graphql#3CC9262F435EC2811CD2D829F9F81DF9 ps:graphql-reading-private-posts ps:graphql-accidental-field-exposure owasp:GraphQL
+## Deeper server-side topics
+R|Template injection|Read the topic and do the basic lab.|You can explain data versus template.|Read: Constructing a server-side template injection attack=https://portswigger.net/web-security/server-side-template-injection#constructing-a-server-side-template-injection-attack ps:server-side-template-injection-basic
+R|Insecure deserialization|Do the first two labs.|You can explain why untrusted objects are dangerous.|Read: How to exploit insecure deserialization vulnerabilities=https://portswigger.net/web-security/deserialization#how-to-exploit-insecure-deserialization-vulnerabilities ps:deserialization-modifying-serialized-objects ps:deserialization-modifying-serialized-data-types
+B|Fix deserialization|Replace a Python pickle example with JSON and a schema check.|Unexpected fields are rejected.|owasp:Deserialization
+R|Prototype pollution|A JavaScript-specific flaw. Do two labs.|You can explain __proto__ to another student.|Read: How do prototype pollution vulnerabilities arise?=https://portswigger.net/web-security/prototype-pollution#4610C7A249DBAF927D8FB2C2F714B3C1 ps:prototype-pollution-dom-xss-via-client-side-prototype-pollution ps:privilege-escalation-via-server-side-prototype-pollution
+B|Fix prototype pollution|Find a deep-merge in your projects or dependencies and make it safe.|A polluting input leaves Object.prototype unchanged.|owasp:Prototype_Pollution_Prevention
+## Caches, hosts and proxies
+R|Information leaks|Do three labs.|You can list five things that should never reach production.|Read: Examples of information disclosure=https://portswigger.net/web-security/information-disclosure#examples-of-information-disclosure ps:infoleak-in-error-messages ps:infoleak-on-debug-page ps:infoleak-in-version-control-history
+R|Host header trust|Do two labs.|You can explain where apps wrongly trust Host.|Read: Exploiting HTTP Host header vulnerabilities=https://portswigger.net/web-security/host-header#exploiting-http-host-header-vulnerabilities ps:host-header-basic-password-reset-poisoning ps:host-header-authentication-bypass
+R|Web cache poisoning|Read the topic and do two labs.|You can define a cache key.|Read: Constructing a web cache poisoning attack=https://portswigger.net/web-security/web-cache-poisoning#constructing-a-web-cache-poisoning-attack ps:web-cache-poisoning-with-an-unkeyed-header ps:web-cache-poisoning-with-an-unkeyed-cookie
+R|Web cache deception|Do the path mapping lab.|You can explain how it differs from poisoning.|Read: Path mapping discrepancies=https://portswigger.net/web-security/web-cache-deception#3861ACE8843F2F3413822EDCC7CDEA07 ps:wcd-exploiting-path-mapping
+B|Safe caching|Write cache rules for a site with both public and private pages.|Private pages are sent with no-store.|owasp:HTTP_Headers
+## Request smuggling and WebSockets
+R|WebSockets|Do the two labs.|You can explain what a WebSocket needs that a normal page has already.|Read: Manipulating WebSocket traffic=https://portswigger.net/web-security/websockets#AC2008CD6312130C882A78059A838241 ps:manipulating-messages-to-exploit-vulnerabilities ps:manipulating-handshake-to-exploit-vulnerabilities
+L|Request smuggling theory|Read the topic and draw how two servers can disagree about one request.|Your drawing shows both length headers.|Read: How do HTTP request smuggling vulnerabilities arise?=https://portswigger.net/web-security/request-smuggling#how-do-http-request-smuggling-vulnerabilities-arise
+R|Request smuggling labs|Do the two basic labs.|Both are solved.|Read: CL.TE vulnerabilities=https://portswigger.net/web-security/request-smuggling#cl-te-vulnerabilities Read: TE.CL vulnerabilities=https://portswigger.net/web-security/request-smuggling#te-cl-vulnerabilities ps:request-smuggling/lab-basic-cl-te ps:request-smuggling/lab-basic-te-cl
+B|Preventing smuggling|Read the research on ending HTTP/1.1 between servers and write a one-page recommendation.|Your page explains why HTTP/2 end to end helps.|PortSwigger research: HTTP/1.1=https://portswigger.net/research/http1-must-die
+M|Catch-up day|Finish one lab you gave up on, without a walkthrough.|One old lab is solved.|All labs=https://portswigger.net/web-security/all-labs
+## Project 3: review your own app
+M|Map the app|Pick one of your JavaScript projects. Draw its users, data, entry points and trust boundaries.|The diagram is in the repo.|owasp:Threat_Modeling
+M|Test it methodically|Use the OWASP testing guide on your own local copy. Check login and access control first.|You have a list of findings with evidence.|OWASP testing guide=https://wstg.owasp.org/stable/
+M|Check dependencies and secrets|Run a dependency scanner and a secret scanner on it.|Every result is fixed or explained.|gh:google/osv-scanner gh:gitleaks/gitleaks
+B|Fix and prove it|Fix the top five findings, each with a test.|Five tests fail on the old version and pass now.|owasp:Nodejs_Security
+M|Write the report|Write a short report: summary, risk, evidence, fix. Compare with public examples.|The report is something you could show an interviewer.|Public reports=https://github.com/juliocesarfort/public-pentesting-reports
+## Web checkpoint
+R|Mystery lab|Do two mystery labs, which do not tell you the topic.|Two are solved, or you know exactly where you got stuck.|Mystery lab=https://portswigger.net/web-security/mystery-lab-challenge
+R|A whole vulnerable shop|Run OWASP Juice Shop in Docker on your Mac and solve five challenges.|Five are solved.|gh:juice-shop/juice-shop Juice Shop guide=https://pwning.owasp-juice.shop/
+R|Juice Shop, harder|Solve five more at a higher difficulty.|Ten are solved in total.|Juice Shop guide=https://pwning.owasp-juice.shop/
+B|Fix the shop|Pick two flaws, find them in the source and write the fix.|Both fixes work in your copy.|gh:juice-shop/juice-shop
+M|Checkpoint 2|Explain ten web flaws aloud: cause, impact, fix and how to detect each one.|You can do all ten without notes.|OWASP Top 10=https://top10.owasp.org/2025/
+# Systems and cryptography | How software breaks underneath, with only the C you need | A written crypto review and a hardened Linux server
+## Cryptography basics
+L|Encoding, hashing, encryption|Do the introduction challenges.|You can explain the difference between the three.|ch:introduction ch:general
+L|Hashes and passwords|Read the storage guide and start the hashing challenges.|You can say why a fast hash is bad for passwords.|ch:hashes owasp:Password_Storage
+L|Symmetric encryption|Start the AES challenges.|You can explain key, block and mode.|ch:aes
+R|Why modes matter|Do the ECB challenge in Cryptopals set 1.|You can explain why ECB leaks patterns.|Cryptopals set 1=https://cryptopals.com/sets/1
+B|Use crypto safely|Write Python code that encrypts a file with an authenticated mode from a well-known library.|A changed byte makes decryption fail.|Python cryptography=https://cryptography.io/en/latest/fernet/ owasp:Cryptographic_Storage
+## Public keys and protocols
+L|Diffie-Hellman|Do the first challenges.|You can explain how two strangers agree on a secret.|ch:diffie-hellman
+L|RSA|Do the starter challenges.|You can explain public and private keys.|ch:rsa
+L|Elliptic curves and signatures|Do the starter challenges.|You can explain why curve keys are shorter.|ch:ecc
+B|TLS configuration|Generate a server configuration with Mozilla's tool and explain each line.|You can defend each setting.|Mozilla TLS generator=https://ssl-config.mozilla.org/ owasp:Transport_Layer_Security
+M|Crypto review|Review how one of your projects stores passwords, tokens and keys.|A one-page review with fixes is committed.|owasp:Key_Management owasp:Secrets_Management
+## How programs run
+L|First program in assembly|Do the first computing module.|You can explain a register and a system call.|pc:computing-101/your-first-program
+L|Memory|Do the memory module.|You can explain an address and a pointer.|pc:computing-101/memory
+L|The stack|Do the stack module and draw a function call.|Your drawing shows the return address.|pc:computing-101/the-stack
+L|Debugging|Do the debugging refresher.|You can set a breakpoint and read memory in GDB.|pc:computing-101/debugging-refresher
+M|See what the compiler does|Paste three small C functions into Compiler Explorer and explain the output.|You labelled the output of all three.|Compiler Explorer=https://godbolt.org/
+## Memory safety for defenders
+L|Buffer overflows|Read the first part of the C vulnerabilities course.|You can explain the cause in three sentences.|ost:Vulns1001_C-family+2023_v1
+L|Protections|Learn what stack canaries, ASLR and non-executable memory each stop.|You can match each one to what it prevents.|OpenSSF compiler hardening=https://best.openssf.org/Compiler-Hardening-Guides/Compiler-Options-Hardening-Guide-for-C-and-C++.html
+R|One guided module|Start the memory errors module and do what you can in the time.|You solved at least the first challenge.|pc:intro-to-cybersecurity/binary-exploitation
+B|Find bugs with sanitizers|Compile a small buggy C program with AddressSanitizer and fix what it reports.|The sanitizer reports nothing after your fix.|AddressSanitizer=https://clang.llvm.org/docs/AddressSanitizer.html
+L|Why memory-safe languages|Read CISA's guidance and summarise it for a manager.|Your summary is under 200 words.|CISA: secure by design=https://www.cisa.gov/securebydesign
+## Reading unknown programs
+L|Reverse engineering basics|Start the module.|You solved the first challenges.|pc:intro-to-cybersecurity/reverse-engineering
+L|Ghidra|Install Ghidra and do the first lessons.|You opened a program and renamed three functions.|ost:Dbg1102_IntroGhidra+2024_v2 gh:NationalSecurityAgency/ghidra
+M|Reverse your own program|Compile a small C program and find its logic in Ghidra without the source.|Your notes match the source.|gh:NationalSecurityAgency/ghidra
+B|What a program can do|Learn how capa describes the abilities of a program, and run it on a harmless one.|You can explain three rules it matched.|gh:mandiant/capa
+M|Catch-up day|Finish one open challenge from the last four weeks.|One more is solved.|pc:computing-101/introspecting
+## Linux security
+R|How privileges go wrong|Read how GTFOBins works, then play Bandit levels 26 to 29.|You can explain why sudo rules need care.|GTFOBins=https://gtfobins.org/ otw:bandit/bandit26 otw:bandit/bandit27 otw:bandit/bandit28 otw:bandit/bandit29
+R|A guided Linux room|Do one beginner room from start to finish.|The room is complete and you listed each root cause.|TryHackMe: RootMe=https://tryhackme.com/room/rrootme
+R|A second Linux room|Do Vulnversity, writing the fix for each step.|Every step has a matching fix in your notes.|TryHackMe: Vulnversity=https://tryhackme.com/room/vulnversity
+B|Harden a Linux server|In a container or small VM, remove extras, limit sudo and lock down SSH.|You have a before and after comparison.|CIS Benchmarks=https://www.cisecurity.org/cis-benchmarks Mozilla SSH guide=https://infosec.mozilla.org/guidelines/openssh
+B|Watch a Linux server|Learn what auditd records and write three useful rules.|You can explain what each rule would catch.|gh:Neo23x0/auditd
+## Malware, safely
+L|Safe handling rules|Read how analysts isolate samples. Never run malware on your Mac: use reports and online sandboxes only.|Your own safety rules are written down.|Any.Run=https://app.any.run/ MalwareBazaar=https://bazaar.abuse.ch/
+B|Read a sandbox report|Do the Oski lab, which uses an existing report.|The lab is complete.|cd:oski
+B|Threat intelligence lookups|Do the Yellow RAT lab.|You can explain what a hash, a domain and an IP each tell you.|cd:yellow-rat VirusTotal=https://www.virustotal.com/gui/
+B|First YARA rule|Read the guide and write a rule for harmless text files you made.|It matches your three files and nothing else in the folder.|YARA=https://yara.readthedocs.io/en/stable/gettingstarted.html
+B|Better YARA rules|Write a rule that needs several conditions, then test for false positives.|It has no false matches on your home folder.|YARA-X=https://virustotal.github.io/yara-x/
+## Systems checkpoint
+L|Isolation|Learn how sandboxes, namespaces and capabilities limit damage.|You can explain why a container is not a VM.|pc:system-security/sandboxing
+B|Isolate a service|Run one of your apps in Docker as non-root, read-only and with no extra capabilities.|It works with all three limits.|owasp:Docker_Security
+M|Harden and document|Write your Linux hardening as a script others could run.|It works on a fresh container.|CIS Benchmarks=https://www.cisecurity.org/cis-benchmarks
+L|Catch-up day|Finish Bandit, or anything left open.|Bandit is complete, or your open list is empty.|otw:bandit/bandit30 otw:bandit/bandit33
+M|Checkpoint 3|Explain hashing, TLS, the stack, least privilege and isolation without notes.|You can teach each one in two minutes.|Security Engineering (book)=https://www.cl.cam.ac.uk/archive/rja14/book.html

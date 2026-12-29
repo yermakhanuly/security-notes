@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Security engineer roadmap</title>
+<meta name="claude:search" content="A 390-day security engineering study plan and progress tracker. It opens on today's single task with direct links, a done-when check, a notes box and a Mark done button, with weekly quizzes, interview prep, a plain-English glossary and a break planner, with one path from beginner to expert, OSCP topics included, plus tabs for interviews, breaks and rules. White page with a wide green panel. Also known as a cybersecurity roadmap, daily study planner or learning tracker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#eefaf3);--soft:light-dark(#eafaf2,#0f2118);--line:light-dark(#c9d9d0,#2a4335);--mute:light-dark(#4b5751,#a5b9ae);--link:light-dark(#006b3f,#5fe0a2);--band:#00a862;--on:#07130d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.1;margin:0}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+header .in{display:flex;flex-wrap:wrap;gap:6px 32px;align-items:baseline;justify-content:space-between}
+h1{font-size:24px}h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}p{margin:0;max-width:68ch}
+.tabs{border-block:1px solid var(--line);padding:0 max(5vw,16px)}.tabs .in{display:flex;flex-wrap:wrap;gap:0 28px}
+.tabs a{display:flex;align-items:center;min-height:48px;color:var(--ink);text-decoration:none;font-weight:500;border-bottom:3px solid transparent}
+.tabs a[aria-current]{border-color:var(--band);font-weight:600}[hidden]{display:none!important}
+.level{padding-top:40px}.level>h3{font-size:clamp(28px,4vw,40px)}.level>p{margin:6px 0 16px}.lv{font-weight:600;margin-top:12px}#up{margin-top:18px;font-weight:600}#up a{color:inherit}
+.topic{display:grid;grid-template-columns:36px minmax(0,5fr) minmax(0,6fr);gap:8px 24px;padding:18px 0;border-top:1px solid var(--line)}.phase p+.topic{margin-top:16px}
+.topic input{width:22px;height:22px;margin:2px 0 0;accent-color:#00a862}.topic h4{font:500 20px/1.2 "Space Grotesk",Inter,sans-serif;margin:0 0 4px}
+.src{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 16px;margin:0;align-content:start}.src dd a{display:block;padding:2px 0}
+#status{color:var(--mute);font-size:14px}
+#today{background:var(--band);color:var(--on)}
+#today .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 56px}
+.num{font-size:clamp(88px,17vw,220px);line-height:.85;letter-spacing:-.05em}
+.where{font-weight:600;margin-bottom:14px}
+#today h2{font-size:clamp(30px,4.4vw,52px);line-height:1.05}
+#today dl{margin:16px 0;display:grid;gap:12px}dt{font-weight:600}dd{margin:0;max-width:64ch}
+#today ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+#today li a{display:flex;align-items:center;min-height:44px;padding:8px 14px;background:var(--on);color:#eefaf3;border-radius:6px;text-decoration:none;font-weight:500}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 18px;border-radius:6px;border:1.5px solid currentColor;background:none;cursor:pointer;font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+#done{background:#fff;color:#07130d;border-color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}#today :focus-visible{outline-color:#fff}
+#note{display:block;width:100%;min-height:84px;margin-top:6px;padding:10px;border:1.5px solid var(--on);border-radius:6px;background:#eafaf2;color:#07130d;resize:vertical}
+.bars{display:grid;gap:10px;margin-top:20px}
+.bar{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) 72px;gap:16px;align-items:center;color:inherit;text-decoration:none;min-height:32px}
+.track{height:14px;background:var(--soft);border:1px solid var(--line)}.track i{display:block;height:100%;background:var(--band)}
+.bar b{font-weight:500}.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.rules{background:var(--soft)}.rules ul{margin:12px 0 0;padding-left:20px;display:grid;gap:8px;max-width:76ch}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.tools label{font-weight:500;font-size:14px;flex:1 1 220px}
+.tools input,.tools select{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px}
+.phase{border-top:2px solid var(--ink);padding:12px 0}.phase h3{display:inline;font-size:26px}.phase>summary small{color:var(--mute);font-weight:400;margin-left:12px}
+.phase p+p{margin-top:6px}
+a{color:var(--link)}
+details{border-top:1px solid var(--line)}.phase>details:first-of-type{margin-top:16px}
+summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:600}
+.day{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px;padding:8px 0 14px}
+.day input{width:22px;height:22px;margin:3px 0 0 8px;accent-color:#00a862}
+.day button{min-height:0;border:0;padding:0;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.day small{font-size:14px;color:var(--mute)}.day .ls a{margin-right:14px;font-size:15px}
+.quiz summary{font-weight:500}.quiz p{padding:0 0 10px}#wq{margin-top:20px}#wq details{border-color:#07130d66}
+.item{display:grid;grid-template-columns:36px minmax(0,1fr)}.item input{width:22px;height:22px;margin:3px 0 0;accent-color:#00a862}
+.topic details{margin-top:8px;border:0}.topic .prac{grid-column:2/-1}.task{display:grid;grid-template-columns:36px minmax(0,1fr);padding:10px 0;border-top:1px solid var(--line)}.task h5{font:600 16px/1.4 Inter,sans-serif;margin:0}.task p{margin-top:4px}.task .ls a{margin-right:14px;font-size:15px}.topic details dl{margin:0 0 12px;display:grid;gap:10px}
+#breaks{list-style:none;padding:0;margin:12px 0}#breaks li{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.track2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px;margin-top:20px}
+.track2 h3{font-size:22px;margin:2px 0 6px}
+@media(max-width:720px){.topic{grid-template-columns:36px minmax(0,1fr)}.src{grid-column:2}#today .in{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr) 72px;gap:4px 12px}.bar .track{grid-column:1/-1;grid-row:2}}
+</style></head><body>
+<header class="band"><div class="in"><h1>Security engineer roadmap</h1><span id="status" role="status">Loading your progress</span></div></header>
+<nav class="tabs" aria-label="Sections"><div class="in"><a href="#go-today" data-t="today">Today</a><a href="#go-days" data-t="days">Roadmap</a><a href="#go-career" data-t="career">Interviews and career</a><a href="#go-plan" data-t="plan">Breaks and rules</a></div></nav>
+<main>
+<section data-v="today" id="today" class="band" aria-label="Current task"><div class="in">
+<div><p class="where" id="where"></p><div class="num" id="num"></div>
+<div class="row"><button id="prev">Previous</button><button id="next">Next</button><button id="cur">Go to current day</button></div></div>
+<div><h2 id="title"></h2><dl><div><dt>Do this</dt><dd id="do"></dd></div><div><dt>Done when</dt><dd id="when"></dd></div></dl>
+<ul id="links"></ul>
+<label for="note" style="display:block;margin-top:18px;font-weight:600">Your note<textarea id="note" maxlength="4000" placeholder="What did you learn? Where did you get stuck?"></textarea></label>
+<p id="up" hidden></p><div id="wq" class="quiz"></div><div class="row"><button id="done"></button></div></div>
+</div></section>
+<section data-v="today" class="band"><div class="in"><h2 id="sum"></h2><p>5 study days a week, 60 to 90 minutes each. Days are numbered, not dated, so a missed day never becomes a backlog.</p><div class="bars" id="bars"></div></div></section>
+<section data-v="days" class="band"><div class="in"><h2>Roadmap</h2><p>One path from beginner to expert. Work from top to bottom: the numbered days are your daily tasks, and the OSCP topics between them are extra, so take as long as you need. The weeks shown on OSCP topics are rough estimates, and the finish date in Breaks and rules counts only the 390 days. Most OSCP lessons need the paid Hack The Box Academy <a href="https://help.hackthebox.com/en/articles/13465244-getting-the-student-subscription" target="_blank" rel="noopener">student plan</a>, so subscribe only after phase 4. The TCM and Metasploit Unleashed lessons are free. The exam itself is paid.</p>
+<div class="tools"><label for="q">Search<input id="q" type="search" placeholder="Try SQL, Kerberos or Docker"></label>
+<label for="kind">Type<select id="kind"><option value="">All types</option><option value="L">Learn</option><option value="R">Attack lab</option><option value="B">Defend</option><option value="M">Make</option></select></label>
+<label for="show">Show<select id="show"><option value="">All days</option><option value="open">Not done</option><option value="done">Done</option></select></label></div>
+<p id="count" role="status"></p><div id="list"></div></div></section>
+<section data-v="career" class="band"><div class="in"><h2>Interview prep</h2><p>Six sessions of about an hour. Start them any time after week 9, or two weeks before an interview. Every weekly quiz also ends with a question to answer aloud.</p><div class="track2" id="prep"></div></div></section>
+<section data-v="career" class="band rules"><div class="in"><h2>Expert track, after day 390</h2><p>The daily plan gives you advanced knowledge. Expertise is shown by work that other professionals use and trust, so these goals are measured in public results.</p><div class="track2" id="expert"></div></div></section>
+<section data-v="plan" class="band"><div class="in"><h2>Exam breaks</h2><p id="finish"></p><ul id="breaks"></ul>
+<div class="tools"><label for="bs">First day of the break<input id="bs" type="date"></label><label for="bw">Length<select id="bw"><option value="1">1 week</option><option value="2">2 weeks</option><option value="3" selected>3 weeks</option><option value="4">4 weeks</option></select></label></div><button id="ba">Add break</button></div></section>
+<section data-v="plan" class="band rules"><div class="in"><h2>Rules that keep this working</h2><ul>
+<li><b>Stay legal.</b> Practise only on these labs, your own systems, or systems you have written permission to test.</li>
+<li><b>Get stuck for 30 minutes, not three hours.</b> Then read a hint, finish, and redo the lab from memory a week later.</li>
+<li><b>Write one note a day.</b> Explaining the cause and the fix is what turns a solved lab into a skill.</li>
+<li><b>Never run malware on your own computer.</b> Use the lab's environment or an online report.</li>
+<li><b>Pay for nothing in the 390 days.</b> The OSCP topics are the only exception: most need the student plan, and paid extras are marked. If a site has changed and asks for money, skip it and use the day's other link or a review day.</li></ul></div></section>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+{
+const $=i=>document.getElementById(i),D=JSON.parse($('data').textContent),K={L:'Learn',R:'Attack lab',B:'Defend',M:'Make'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const days=[],weeks=D.phases.flatMap(p=>p.weeks);let wk=0;
+D.phases.forEach((p,pi)=>p.weeks.forEach(w=>{w.n=++wk;w.days.forEach(d=>{d.p=pi;d.w=w.n;d.text=[d.t,d.do,d.done,w.t,p.t,...d.l.map(x=>x[0])].join(' ').toLowerCase();days.push(d)})}));
+const prep={},oscp={},prac={};const steps=s=>[s[2].filter(t=>oscp[t[0]]).length+s[2].flatMap(t=>t[5]).filter(x=>prac[x[0]]).length,s[2].length+s[2].flatMap(t=>t[5]).length];let breaks=[],planReady=false;const state={},busy={},draft={};let at=1,moved=false,db=null,ready=false,timer;
+const isDone=n=>!!state[n]?.done,current=()=>(days.find(d=>!isDone(d.n))||days[days.length-1]).n;
+const say=t=>$('status').textContent=t;
+const a=l=>`<a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`;
+
+const quiz=q=>[0,2].map(i=>`<details><summary>${esc(q[i])}</summary><p>${esc(q[i+1])}</p></details>`).join('')+`<p style="padding-top:10px"><b>Say it aloud, as in an interview:</b> ${esc(q[4])}</p>`;
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const plus=(s,n)=>{const[y,m,d]=s.split('-').map(Number);return ymd(new Date(y,m-1,d+n,12))};
+const nice=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})};
+const inBreak=s=>breaks.find(b=>s>=b.s&&s<plus(b.s,b.w*7));
+function plan(){
+  let left=days.filter(d=>!isDone(d.n)).length,t=ymd(new Date()),b=inBreak(t),last=t;
+  for(let i=0;left>0&&i<4000;i++){const s=plus(t,i),[y,m,d]=s.split('-').map(Number),w=new Date(y,m-1,d,12).getDay();if(w%6&&!inBreak(s)){left--;last=s}}
+  $('finish').textContent=(b?`You are on a break until ${nice(plus(b.s,b.w*7))}. Nothing is due. `:'')+(days.every(d=>isDone(d.n))?'All 390 days are done.':`At 5 days a week from today, you would finish around ${nice(last)}. Add your exam weeks and the date moves. Nothing is ever marked late.`);
+  $('breaks').innerHTML=breaks.map((x,i)=>`<li><span>${esc(nice(x.s))}, ${x.w} week${x.w>1?'s':''}</span><button data-i="${i}">Remove</button></li>`).join('');
+  $('ba').disabled=!planReady;document.querySelectorAll('#breaks button').forEach(e=>e.disabled=!planReady);
+  document.querySelectorAll('#prep input').forEach(e=>{e.checked=!!prep[e.dataset.i];e.disabled=!ready});
+  document.querySelectorAll('.topic input').forEach(e=>{e.checked=!!(e.dataset.p?prac[e.dataset.p]:oscp[e.dataset.i]);e.disabled=!ready});
+  document.querySelectorAll('.prac').forEach(e=>{const x=[...e.querySelectorAll('input')];e.firstChild.textContent=`Practice: ${x.filter(i=>i.checked).length} of ${x.length} done`});
+}
+let planBusy=false;
+async function savePlan(v){if(planBusy)return;planBusy=true;const old=breaks;breaks=v.sort((a,b)=>a.s<b.s?-1:1);plan();say('Saving');try{await db.doc('settings/plan').set({breaks});say('Saved')}catch(e){breaks=old;plan();say('Not saved. Check your connection and try again.')}planBusy=false}
+function showDay(){
+  const d=days[at-1],p=D.phases[d.p];
+  $('where').textContent=`${p.t}, week ${d.w}. ${K[d.k]}.`;
+  $('num').textContent=d.n;$('title').textContent=d.t;$('do').textContent=d.do;$('when').textContent=d.done;
+  $('links').innerHTML=d.l.map(l=>`<li>${a(l)}</li>`).join('');
+  if($('wq').dataset.n!=at){$('wq').dataset.n=at;$('wq').innerHTML=at%5?'':`<b>Quiz for week ${d.w}</b>${quiz(weeks[d.w-1].q)}`}
+  $('prev').disabled=at===1;$('next').disabled=at===days.length;$('cur').disabled=at===current();
+  if(document.activeElement!==$('note')||$('note').dataset.n!=at){$('note').value=draft[at]??state[at]?.note??'';$('note').dataset.n=at}
+  $('done').textContent=isDone(at)?'Mark as not done':'Mark day '+at+' done';
+  $('done').disabled=$('note').disabled=!ready;
+}
+function totals(){
+  const n=days.filter(d=>isDone(d.n)).length;
+  $('sum').textContent=`${n} of ${days.length} days done`;
+  const bar=(id,name,k,m)=>`<a class="bar" href="#${id}"><b>${esc(name)}</b><div class="track"><i style="width:${k/m*100}%"></i></div><span>${k} / ${m}</span></a>`;
+  $('bars').innerHTML=D.path.map(l=>`<p class="lv">${esc(l[0])}</p>`+l[2].map(x=>{const i=+x.slice(1);if(x[0]==='S'){const s=D.steps[i];return bar('step-'+(i+1),'OSCP: '+s[0],...steps(s))}const d=days.filter(d=>d.p===i);return bar('phase-'+(i+1),D.phases[i].t,d.filter(d=>isDone(d.n)).length,d.length)}).join('')).join('');
+  const flat=D.path.flatMap(l=>l[2]),due=flat.slice(0,flat.indexOf('P'+days[at-1].p)).filter(x=>x[0]==='S'&&(([k,m])=>k<m)(steps(D.steps[+x.slice(1)])));
+  $('up').hidden=!due.length;$('up').innerHTML=due.length?`OSCP topics to finish before this phase: ${due.map(x=>`<a href="#step-${+x.slice(1)+1}">${esc(D.steps[+x.slice(1)][0])}</a>`).join(', ')}`:'';
+  document.querySelectorAll('.day input').forEach(e=>{e.checked=isDone(e.dataset.n);e.disabled=!ready});
+}
+function filter(){
+  const q=$('q').value.trim().toLowerCase(),k=$('kind').value,s=$('show').value,on=q||k||s;let c=0,tc=0;
+  document.querySelectorAll('.day').forEach(e=>{const d=days[e.dataset.n-1],ok=(!q||d.text.includes(q))&&(!k||d.k===k)&&(!s||(s==='done')===isDone(d.n));e.hidden=!ok;e.style.display=ok?'':'none';c+=ok});
+  document.querySelectorAll('.phase details[data-w]').forEach(e=>{const any=[...e.querySelectorAll('.day')].some(x=>!x.hidden);e.hidden=!any;if(on)e.open=any&&c<80;else e.open=+e.dataset.w===days[at-1].w});
+  document.querySelectorAll('.topic').forEach(e=>{const ok=!k&&(!q||e.textContent.toLowerCase().includes(q))&&(!s||(s==='done')===[...e.querySelectorAll('input')].every(x=>x.checked));e.hidden=!ok;tc+=ok;const pr=e.querySelector('.prac');if(pr)pr.open=!!q&&ok&&pr.textContent.toLowerCase().includes(q)});
+  document.querySelectorAll('.phase').forEach(e=>{e.hidden=![...e.querySelectorAll('details[data-w],.topic')].some(x=>!x.hidden);e.open=on?!e.hidden:e.id==='phase-'+(days[at-1].p+1)});
+  document.querySelectorAll('.level').forEach(e=>e.hidden=![...e.querySelectorAll('.phase')].some(x=>!x.hidden));
+  $('count').textContent=on?(c+tc?`${c} matching day${c===1?'':'s'}, ${tc} OSCP topic${tc===1?'':'s'}`:'Nothing matches. Try a shorter word.'):'';
+}
+let view='today';
+function tab(v){if(!document.querySelector(`[data-v="${v}"]`))v='today';view=v;document.querySelectorAll('[data-v]').forEach(e=>e.hidden=e.dataset.v!==v);document.querySelectorAll('[data-t]').forEach(e=>e.dataset.t===v?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'))}
+function route(){const h=location.hash.slice(1).replace('go-oscp','go-days'),p=/^(phase|step)-\d+$/.test(h)&&$(h);if(p){tab('days');p.open=true;p.scrollIntoView()}else if(h.startsWith('go-')){tab(h.slice(3));scrollTo(0,0)}}
+function all(){if(!moved)at=current();showDay();totals();plan()}
+function go(n,scroll){flush();at=Math.max(1,Math.min(days.length,n));moved=true;showDay();totals();if(scroll){tab('today');history.replaceState(null,'','#go-today');scrollTo(0,0)}}
+
+async function save(n,patch){
+  const old=state[n];state[n]={done:false,note:'',...old,...patch};all();
+  if(busy[n]){busy[n]=2;return}
+  busy[n]=1;say('Saving');
+  try{do{busy[n]=1;await db.doc('progress/day-'+n).set({done:!!state[n].done,note:state[n].note||'',at:state[n].at||null})}while(busy[n]===2);
+    if(draft[n]===state[n].note)delete draft[n];say('Saved')}
+  catch(e){if('done' in patch)state[n]=old;say('Not saved. Check your connection and try again.');all()}
+  busy[n]=0;
+}
+function flush(){clearTimeout(timer);const n=+$('note').dataset.n;if(ready&&n&&draft[n]!==undefined&&draft[n]!==(state[n]?.note||''))save(n,{note:draft[n]})}
+const mark=(n,v)=>save(n,{done:v,at:v?new Date().toISOString():null,...(draft[n]!==undefined?{note:draft[n]}:{})});
+
+const phaseHtml=(p,i)=>`<details class="phase" id="phase-${i+1}"><summary><h3>${i+1}. ${esc(p.t)}</h3><small>Days ${p.weeks[0].days[0].n} to ${p.weeks[p.weeks.length-1].days[4].n}</small></summary><p>${esc(p.about)}.</p><p><b>You finish with:</b> ${esc(p.finish)}.</p><p><b>Optional weekend challenge:</b> ${a(p.weekend)}</p>${p.weeks.map(w=>`<details data-w="${w.n}"><summary>Week ${w.n}: ${esc(w.t)}</summary>${w.days.map(d=>`<div class="day" data-n="${d.n}"><input type="checkbox" id="c${d.n}" data-n="${d.n}" disabled aria-label="Day ${d.n} done"><div><button data-go="${d.n}">Day ${d.n}: ${esc(d.t)}</button> <small>${K[d.k]}</small><div>${esc(d.do)}</div><div class="ls">${d.l.map(a).join(' ')}</div></div></div>`).join('')}<div class="quiz"><b>Week ${w.n} quiz</b>${quiz(w.q)}</div></details>`).join('')}</details>`;
+const taskHtml=([id,k,t,task,done,ls])=>`<div class="task"><input type="checkbox" id="${id}" data-p="${id}" disabled><div><h5><label for="${id}">${esc(t)}</label></h5>${task?`<p>${esc(task)}</p><p><b>Done when:</b> ${esc(done)}</p>`:''}${ls.length?`<div class="ls">${ls.map(a).join(' ')}</div>`:''}</div></div>`;
+const topicHtml=([i,name,note,src,terms,pr])=>`<div class="topic" data-i="${i}"><input type="checkbox" id="o${i}" data-i="${i}" disabled><div><h4><label for="o${i}">${esc(name)}</label></h4><p>${esc(note)}</p><details><summary>${terms.length} term${terms.length===1?'':'s'} in plain words</summary><dl>${terms.map(t=>`<div><dt>${esc(t[0])}</dt><dd>${esc(t[1])}</dd></div>`).join('')}</dl></details></div><dl class="src">${src.map(g=>`<dt>${esc(g[0])}</dt><dd>${g[1].map(a).join('')}</dd>`).join('')}</dl>${pr.length?`<details class="prac"><summary>Practice</summary>${pr.map(taskHtml).join('')}</details>`:''}</div>`;
+const stepHtml=(s,i)=>`<details class="phase" id="step-${i+1}"><summary><h3>OSCP: ${esc(s[0])}</h3><small>${s[2].length} topics, ${s[2].flatMap(t=>t[5]).length} practice tasks</small></summary><p>${esc(s[1])}</p>${s[2].map(topicHtml).join('')}</details>`;
+$('list').innerHTML=D.path.map((l,n)=>`<div class="level"><h3>Level ${n+1}: ${esc(l[0])}</h3><p>${esc(l[1])}</p>${l[2].map(x=>x[0]==='P'?phaseHtml(D.phases[+x.slice(1)],+x.slice(1)):stepHtml(D.steps[+x.slice(1)],+x.slice(1))).join('')}</div>`).join('');
+$('expert').innerHTML=D.expert.map(e=>`<div><small>${esc(e[0])}</small><h3>${esc(e[1])}</h3><p>${esc(e[2])}</p></div>`).join('');
+
+$('prep').innerHTML=D.prep.map((e,i)=>`<div class="item"><input type="checkbox" id="p${i}" data-i="${i}" disabled><div><h3><label for="p${i}">${esc(e[0])}</label></h3><p>${esc(e[1])}</p>${a([e[2],e[3]])}</div></div>`).join('');
+$('prep').onchange=async e=>{const i=e.target.dataset.i,v=e.target.checked;prep[i]=v;say('Saving');try{await db.doc('progress/prep-'+i).set({done:v});say('Saved')}catch(x){prep[i]=!v;plan();say('Not saved. Check your connection and try again.')}};
+async function tick(i,v,o=oscp,pre='oscp-'){o[i]=v;all();say('Saving');try{await db.doc('progress/'+pre+i).set({done:v});say('Saved')}catch(x){o[i]=!v;all();say('Not saved. Check your connection and try again.')}}
+$('ba').onclick=()=>{const s=$('bs').value,w=+$('bw').value;if(!s){say('Choose the first day of the break.');$('bs').focus();return}savePlan([...breaks.filter(b=>b.s!==s),{s,w}]);$('bs').value=''};
+$('breaks').onclick=e=>{const i=e.target.dataset.i;if(i!==undefined)savePlan(breaks.filter((_,j)=>j!=i))};
+$('prev').onclick=()=>go(at-1);$('next').onclick=()=>go(at+1);
+$('cur').onclick=()=>{flush();moved=false;all()};
+$('done').onclick=()=>{const n=at,v=!isDone(n);clearTimeout(timer);moved=!v;mark(n,v)};
+$('note').oninput=()=>{const n=+$('note').dataset.n;draft[n]=$('note').value;clearTimeout(timer);timer=setTimeout(flush,900)};
+$('note').onblur=flush;
+$('list').onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go,true)};
+$('list').onchange=e=>{if(e.target.dataset.n)mark(+e.target.dataset.n,e.target.checked);else if(e.target.dataset.p)tick(e.target.dataset.p,e.target.checked,prac,'');else if(e.target.dataset.i)tick(e.target.dataset.i,e.target.checked)};
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const l=e.target.closest('a[href^="#"]');if(l&&l.hash===location.hash){e.preventDefault();route()}});
+$('q').oninput=$('kind').onchange=$('show').onchange=filter;
+
+async function start(keep){
+  if(keep?.at){at=keep.at;moved=!!keep.moved;Object.assign(draft,keep.draft||{});$('q').value=keep.q||'';$('kind').value=keep.k||'';$('show').value=keep.s||''}
+  all();filter();tab(keep?.view||'today');if(!keep?.view)route();
+  const slow=setTimeout(()=>say('Your progress has not loaded yet. Still trying.'),10000);
+  db=await window.claude?.use?.('db')??null;
+  if(!db){clearTimeout(slow);say('Progress cannot be saved in this view. Open the page on claude.ai.');return}
+  db.doc('settings/plan').onSnapshot(s=>{
+    if(!planBusy)breaks=(s.data()?.breaks||[]).filter(b=>/^\d{4}-\d\d-\d\d$/.test(b.s)&&b.w>0&&b.w<53).map(b=>({s:b.s,w:+b.w}));
+    if(!s.metadata.fromCache)planReady=true;plan();
+  },()=>{planReady=false;plan()});
+  db.collection('progress').limit(1000).onSnapshot(s=>{
+    const seen=new Set();
+    s.docs.forEach(x=>{if(x.id.startsWith('prep-')){prep[x.id.slice(5)]=x.data().done===true;return}if(/^(session|machine|ready)-/.test(x.id)){prac[x.id]=x.data().done===true;return}if(x.id.startsWith('oscp-')){oscp[x.id.slice(5)]=x.data().done===true;return}const n=+x.id.slice(4);if(!days[n-1])return;seen.add(n);if(!busy[n])state[n]={...x.data()}});
+    if(!s.metadata.fromCache){clearTimeout(slow);for(const n in state)if(!seen.has(+n)&&!busy[n])delete state[n];if(!ready){ready=true;say('Progress saves automatically')}}
+    all();if($('show').value)filter();else if(!$('q').value&&!$('kind').value&&!moved)filter();
+  },()=>{clearTimeout(slow);ready=false;say('Saving has stopped. Reload the page to continue.');all()});
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({view,at,moved,draft,q:$('q').value,k:$('kind').value,s:$('show').value}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>

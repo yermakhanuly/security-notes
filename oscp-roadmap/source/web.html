@@ -1,0 +1,26 @@
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2300a862'/%3E%3Cpath d='M9 17l5 5 9-11' fill='none' stroke='white' stroke-width='3.5'/%3E%3C/svg%3E">
+<script>
+{ // Outside claude.ai there is no database, so keep progress in this browser.
+const KEY='security-roadmap-v3',OLD='security-engineer-roadmap-progress-v2',subs=[];
+const read=()=>JSON.parse(localStorage.getItem(KEY)||'{}');
+const wrap=(id,v)=>({id,metadata:{fromCache:false},data:()=>v});
+const tell=()=>subs.forEach(f=>f());
+try{
+  if(!localStorage.getItem(KEY)){ // Bring over ticks from the first version of this site.
+    const all={};
+    for(const [k,v] of Object.entries(JSON.parse(localStorage.getItem(OLD)||'{}'))){
+      const m=v&&k.match(/^\d+:(OSCP )?Day (\d+):/);
+      if(m)all[m[1]?'progress/session-'+m[2]:'progress/day-'+m[2]]={done:true};
+    }
+    localStorage.setItem(KEY,JSON.stringify(all));
+  }
+}catch(e){}
+const watch=(get,ok,bad)=>{const f=()=>{let v;try{v=get()}catch(e){bad?.(e);return}ok(v)};subs.push(f);setTimeout(f)};
+const db={
+  doc:p=>({onSnapshot:(ok,bad)=>watch(()=>wrap(p,read()[p]),ok,bad),set:async v=>{const all=read();all[p]=v;localStorage.setItem(KEY,JSON.stringify(all));tell()}}),
+  collection:c=>({limit:()=>({onSnapshot:(ok,bad)=>watch(()=>({metadata:{fromCache:false},docs:Object.entries(read()).filter(x=>x[0].startsWith(c+'/')).map(([k,v])=>wrap(k.slice(c.length+1),v))}),ok,bad)})})
+};
+addEventListener('storage',e=>{if(e.key===KEY)tell()});
+window.claude={use:async()=>db};
+}
+</script>

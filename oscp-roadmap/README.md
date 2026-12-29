@@ -1,28 +1,24 @@
-# Security Engineer Roadmap — OSCP+ Edition
+# Security engineer roadmap
 
-This folder contains the interactive 390-day security-engineering curriculum and a 37-session OSCP+ practical completion track, including three mock assessments.
+The website is `index.html`. `ROADMAP.md` has the same plan as plain text. Both are built from the files in `source/`, so do not edit them by hand.
 
-## Local preview
+## Edit and publish
 
-1. Run `python3 build_site.py` from this directory.
-2. Open `index.html` in a browser. Markdown rendering and sanitization libraries load from jsDelivr, so an internet connection is needed.
-3. Task progress is saved in the current browser's local storage and does not sync across devices.
+1. Change a file in `source/`.
+2. Run `python3 source/build.py --web` in this folder.
+3. Commit and push to `main`. GitHub Pages publishes this folder automatically.
 
-## Publishing
+## Files in `source/`
 
-The repository-level workflow at `.github/workflows/deploy-pages.yml` deploys this folder to GitHub Pages on pushes to `main`, once Pages is enabled and supported for the repository's plan.
+- `part1.txt`, `part2.txt`: the 390 days
+- `quiz.txt`: weekly quizzes
+- `build.py`: OSCP topics, order and links
+- `sessions.txt`: OSCP practice tasks
+- `terms.txt`: OSCP terms in plain words
+- `template.html`, `web.html`: the page, and saving progress in the browser
 
-Expected URL: https://yermakhanuly.github.io/security-notes/
+Never renumber days or change the ids in `sessions.txt`. Saved progress depends on them.
 
-The repository is currently private. Published GitHub Pages content is publicly accessible. GitHub Pages for private repositories requires a qualifying paid GitHub plan. Do not make the repository public unless you intend to expose all its contents.
+## Progress
 
-## Updating
-
-Edit `ROADMAP.md`, run `python3 build_site.py` to regenerate `index.html`, then commit the changes to `main`.
-
-## Notes
-
-- This is a static site with no server-side accounts or database.
-- Clearing browser site data removes saved progress.
-- Practise only in authorised labs or systems for which you have permission.
-- Recheck OffSec's current Body of Knowledge, Candidate Handbook, and provider lab access terms before relying on any exam detail or resource.
+Ticks, notes and breaks are saved only in the browser you use. They do not sync between devices, and clearing browser data deletes them.

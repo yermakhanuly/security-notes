@@ -13,7 +13,7 @@
 
 Then: interview prep and the expert track.
 
-OSCP topics are extra to the 390 days, so take as long as you need. Most of their lessons are Hack The Box Academy modules, which need the paid [student plan](https://help.hackthebox.com/en/articles/7973133-getting-the-student-subscription). Subscribe after phase 4, when you reach the first OSCP topic. The exam itself is also paid.
+OSCP topics are extra to the 390 days, so take as long as you need. The weeks shown are rough estimates. Most of their lessons are Hack The Box Academy modules, which need the paid [student plan](https://help.hackthebox.com/en/articles/13465244-getting-the-student-subscription). Subscribe after phase 4, when you reach the first OSCP topic. The exam itself is also paid.
 
 ## Level 1: Beginner
 
@@ -1245,9 +1245,19 @@ How real intrusions unfold across a company, and how to break the chain.
 
 ### OSCP: Finding weak points
 
-Work out what a target runs and where it is weak.
+Work out what a target runs and where it is weak. Take notes properly from the start.
 
-- [ ] **Information gathering.** The main plan only scans your own machine.
+- [ ] **Exam-style reports.** Weak documentation can cost all the points for a machine. About 1 week.
+  - Lessons: [Documentation and Reporting](https://academy.hackthebox.com/course/preview/documentation--reporting)
+  - References: [Public penetration-testing reports](https://github.com/juliocesarfort/public-pentesting-reports)
+  - Terms:
+    - **Finding:** One problem in a report, with its evidence, impact and fix.
+    - **Remediation:** The steps that fix a problem.
+    - **Reproducible:** Written so clearly that another person can repeat your steps and get the same result.
+  - [ ] **Build your penetration-testing notes and report template** (Make)
+    - Do: Create a reusable engagement folder with scope, assumptions, timestamps, commands, screenshots, evidence, findings, remediation, and an executive summary. Practise taking a screenshot and linking it to a numbered step.
+    - Done when: A second person can follow one short lab write-up and reproduce the finding.
+- [ ] **Information gathering.** The main plan only scans your own machine. About 2 weeks.
   - Lessons: [Network Enumeration with Nmap](https://academy.hackthebox.com/course/preview/network-enumeration-with-nmap), [Footprinting](https://academy.hackthebox.com/course/preview/footprinting)
   - Practice: [Passive Recon](https://tryhackme.com/room/passiverecon), [Active Recon](https://tryhackme.com/room/activerecon), [Nmap](https://tryhackme.com/room/nmap01)
   - References: [Nmap book](https://nmap.org/book/toc.html)
@@ -1255,7 +1265,14 @@ Work out what a target runs and where it is weak.
     - **Enumeration:** Listing everything a target shows: services, versions, users and shared folders. It is where most of your exam time goes.
     - **Passive and active:** Passive means using public sources without touching the target. Active means contacting it directly, so it can be logged.
     - **Attack surface:** Every place where someone could try to get in. Less of it means less to defend.
-- [ ] **Vulnerability scanning.** The main plan only scans a container image.
+  - [ ] **Passive information gathering** (Learn)
+    - Do: In a permitted lab scope, gather domain, DNS, web-server, certificate, and public-source information without directly probing the target. Record which facts are confirmed and which are hypotheses.
+    - Done when: Your notes contain an asset map and explain the difference between passive and active information gathering.
+  - [ ] **Active service enumeration** (Attack lab)
+    - Do: Enumerate only a designated lab target. Practise TCP/UDP scanning with Nmap and Netcat, then follow up on DNS, SMB, SMTP, and SNMP services. Record service versions, useful responses, and unanswered questions.
+    - Done when: You have a service-by-service enumeration table and can explain why an initial port scan is not complete enumeration.
+    - Links: [Nmap reference guide](https://nmap.org/book/man.html)
+- [ ] **Vulnerability scanning.** The main plan only scans a container image. About 1 week.
   - Lessons: [Vulnerability Assessment](https://academy.hackthebox.com/course/preview/vulnerability-assessment)
   - Practice: [OpenVAS](https://tryhackme.com/room/openvas)
   - References: [National Vulnerability Database](https://nvd.nist.gov/vuln)
@@ -1263,7 +1280,26 @@ Work out what a target runs and where it is weak.
     - **CVE:** The public ID number of one known flaw, such as CVE-2021-44228.
     - **CVSS:** A score from 0 to 10 for how severe a flaw is. It does not say how risky it is for your company.
     - **False positive:** An alarm about a problem that is not there. This is why every scanner result is checked by hand.
-- [ ] **Known applications.** Practise recognising common software and its known weaknesses.
+  - [ ] **Vulnerability scanning and validation** (Attack lab)
+    - Do: Learn scan types, authenticated versus unauthenticated scans, Nessus installation/components/plugins, and Nmap NSE. Where Nessus access is unavailable, use OpenVAS for the practical scan. Compare scanner output with manual service enumeration and reject false positives.
+    - Done when: You have a short report that separates confirmed vulnerabilities from scanner-only leads.
+    - Links: [Nmap NSE documentation](https://nmap.org/book/nse.html), [NVD](https://nvd.nist.gov/)
+- [ ] **Public exploits.** Find published exploit code, judge it, and adapt it to a lab. About 2 weeks.
+  - Lessons: [Getting Started, public exploits section](https://academy.hackthebox.com/course/preview/getting-started), [Stack-Based Buffer Overflows on Linux](https://academy.hackthebox.com/course/preview/stack-based-buffer-overflows-on-linux-x86)
+  - References: [SearchSploit manual](https://www.exploit-db.com/searchsploit), [Exploit Database](https://www.exploit-db.com/)
+  - Terms:
+    - **Proof of concept:** Code published to show that a flaw is real. Read it fully before you trust it, because some copies are fake or harmful.
+  - [ ] **Locate and assess public exploits** (Attack lab)
+    - Do: For a vulnerable service in a lab, identify candidate public exploits using search engines, Exploit-DB, SearchSploit, and relevant Nmap NSE scripts. Compare affected versions and prerequisites, inspect the source before execution, and record why an exploit is or is not applicable. Never run an unreviewed proof of concept.
+    - Done when: Your notes include the source, affected version, prerequisites, safety concerns, and a reasoned decision to test or reject it.
+  - [ ] **Fix and troubleshoot a web exploit** (Make)
+    - Do: Take a deliberately vulnerable lab proof of concept. Read the code, identify assumptions about URL, parameters, headers, versions, and dependencies, then make it work reliably against the lab or document why it cannot.
+    - Done when: Your modified proof of concept has a clear usage note, a reproducible test, and a record of what you changed.
+  - [ ] **Understand and modify a memory-corruption exploit** (Attack lab)
+    - Do: In a purpose-built binary-exploitation lab, review high-level buffer-overflow concepts, target architecture, offsets, compiler requirements, and cross-compilation. Modify a provided lab proof of concept to match the lab's stated environment; do not test it against real services.
+    - Done when: The adapted proof of concept works in the isolated challenge and you can explain the environment-specific changes.
+    - Links: [pwn.college: Binary Exploitation](https://pwn.college/intro-to-cybersecurity/binary-exploitation/)
+- [ ] **Known applications.** Practise recognising common software and its known weaknesses. About 2 weeks.
   - Lessons: [Attacking Common Applications](https://academy.hackthebox.com/course/preview/attacking-common-applications)
   - Terms:
     - **Default credentials:** The username and password a product ships with. They should be changed on day one.
@@ -1273,7 +1309,7 @@ Work out what a target runs and where it is weak.
 
 Go from a normal user to full control of one machine.
 
-- [ ] **Password attacks.** Theory only in the main plan.
+- [ ] **Password attacks.** Theory only in the main plan. About 2 weeks.
   - Lessons: [Password Attacks](https://academy.hackthebox.com/course/preview/password-attacks)
   - Practice: [Crack the Hash](https://tryhackme.com/room/crackthehash), [Hydra](https://tryhackme.com/room/hydra)
   - References: [ATT&CK brute force](https://attack.mitre.org/techniques/T1110/)
@@ -1283,7 +1319,10 @@ Go from a normal user to full control of one machine.
     - **Brute force:** Trying every possible password. Long passwords make this impractical.
     - **Dictionary attack:** Trying a list of likely passwords. Unique, random passwords defeat it.
     - **Password spraying:** Trying one common password on many accounts, to avoid locking any of them.
-- [ ] **Linux privilege escalation.** Only one day in the main plan.
+  - [ ] **Password attacks and password-cracking workflow** (Attack lab)
+    - Do: Practise password testing against lab SSH, RDP, and HTTP POST login services; learn wordlist mutation and hash identification; work with NTLM and Net-NTLMv2 examples, SSH key passphrases, and password-manager key-file concepts. Keep rate limits and lockout rules in mind.
+    - Done when: You can identify the hash type, select an appropriate lab workflow, and document the result without exposing recovered credentials in a public report.
+- [ ] **Linux privilege escalation.** Only one day in the main plan. About 2 weeks.
   - Lessons: [Linux Privilege Escalation](https://academy.hackthebox.com/course/preview/linux-privilege-escalation)
   - Practice: [Linux Privilege Escalation room](https://tryhackme.com/room/linprivesc), [Linux PrivEsc](https://tryhackme.com/room/linuxprivesc)
   - References: [ATT&CK privilege escalation](https://attack.mitre.org/tactics/TA0004/)
@@ -1292,7 +1331,10 @@ Go from a normal user to full control of one machine.
     - **Root:** The Linux account that can do anything on the machine.
     - **SUID:** A file setting that makes a program run with its owner's rights instead of yours. Set on the wrong program, it is a risk.
     - **Misconfiguration:** A mistake in settings, not in code. It is fixed by changing the setting, not by installing a patch.
-- [ ] **Windows privilege escalation.** Not in the main plan.
+  - [ ] **Linux privilege escalation: complete enumeration** (Attack lab)
+    - Do: In a lab, perform manual and automated enumeration of users, groups, file permissions, histories, credentials, cron jobs, SUID files, capabilities, sudo rules, and kernel information. Validate every lead manually.
+    - Done when: You can identify and explain a valid privilege-escalation path without relying solely on an automated tool's output.
+- [ ] **Windows privilege escalation.** Not in the main plan. About 2 weeks.
   - Lessons: [Windows Privilege Escalation](https://academy.hackthebox.com/course/preview/windows-privilege-escalation)
   - Practice: [Windows PrivEsc](https://tryhackme.com/room/windows10privesc)
   - Terms:
@@ -1300,13 +1342,48 @@ Go from a normal user to full control of one machine.
     - **Service account:** An account that a program uses to run in the background. It should have only the rights that program needs.
     - **Access token:** The badge Windows gives a running program. It says who the program acts for and what it may do.
     - **UAC:** The Windows prompt that asks before a program gets administrator rights.
-- [ ] **The Metasploit Framework.** In the exam you may use it on one target only.
+  - [ ] **Windows privilege escalation: complete enumeration** (Attack lab)
+    - Do: In a lab, inspect privileges, access controls, sensitive files, PowerShell history, service binaries and DLLs, unquoted paths, scheduled tasks, and other privileged execution paths. Compare manual checks with an automated enumeration tool.
+    - Done when: You can explain the vulnerable configuration, prove the privilege boundary crossed, and recommend a fix.
+- [ ] **Client-side attacks.** No good free or student-plan course found. The full practice is in OffSec's paid PEN-200 course, so learn the idea and the defences here. About 1 week.
+  - References: [ATT&CK malicious attachments](https://attack.mitre.org/techniques/T1566/001/), [ATT&CK user execution](https://attack.mitre.org/techniques/T1204/), [PEN-200 syllabus](https://manage.offsec.com/app/uploads/2026/03/PEN-200_Syllabus.pdf)
+  - Terms:
+    - **Client-side attack:** An attack that targets a person's own program, such as a browser or document viewer, instead of a server.
+  - [ ] **Client-side reconnaissance and fingerprinting** (Learn)
+    - Do: Study how to identify the target client environment, application versions, file associations, and relevant security controls before choosing a client-side test. Use only a disposable Windows VM.
+    - Done when: You can explain what client fingerprinting tells you and what it does not prove.
+    - Links: [OffSec PEN-200 24-week learning plan](https://help.offsec.com/hc/en-us/articles/15545672357780-OffSec-PEN-200-Learning-Plan-24-Week)
+  - [ ] **Microsoft Office client-side attack concepts** (Attack lab)
+    - Do: In an isolated Windows VM, study the security implications of Office documents and macro-enabled files. Use a harmless demonstration that displays a message or opens a benign local application; do not use real malware or send files to other people.
+    - Done when: Your notes explain the attack prerequisites, the user interaction required, and the defensive controls that reduce risk.
+    - Links: [Microsoft Office macro security](https://learn.microsoft.com/en-us/deployoffice/security/internet-macros-blocked)
+  - [ ] **Windows Library files and shortcuts** (Attack lab)
+    - Do: Learn how Windows Library files and shortcuts can be abused in client-side scenarios. Reproduce only a harmless proof of concept in your disposable VM and document the user interaction and resulting process activity.
+    - Done when: You can describe the trust boundary being abused and show the defensive indicators in your notes.
+- [ ] **Antivirus evasion.** The student plan covers HTB modules up to Tier II. This lesson is reported to be Tier III, so check its price before you count on it. OffSec's paid PEN-200 course also covers this. About 1 week.
+  - Lessons: [Introduction to Windows Evasion Techniques](https://academy.hackthebox.com/course/preview/introduction-to-windows-evasion-techniques)
+  - References: [ATT&CK obfuscated files](https://attack.mitre.org/techniques/T1027/), [Microsoft Defender Antivirus](https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-windows)
+  - Terms:
+    - **Signature:** A known pattern that antivirus looks for. It misses things it has never seen.
+    - **Behaviour detection:** Watching what a program does instead of what it looks like. It covers what signatures miss.
+  - [ ] **Understand antivirus components and detection engines** (Learn)
+    - Do: Study known versus unknown threats, signatures, heuristics, behavioural detection, on-disk scanning, and in-memory monitoring. Make a comparison table of what each detection approach can and cannot observe.
+    - Done when: You can explain why a file may be missed by one detection method but detected by another.
+  - [ ] **Antivirus-evasion testing in a controlled lab** (Attack lab)
+    - Do: Follow the antivirus testing objectives in the official PEN-200 lab if you have access: compare an authorised manual test method with an approved automated method, and observe how the configured detection engine responds. Use only the isolated, disposable lab and its supplied sample artefacts. Record baseline detections, test configuration, and results; do not deploy samples or attempt to bypass protection on systems outside the lab. A free substitute may cover detection concepts but should not be marked as completing the hands-on evasion objective.
+    - Done when: You have a test record explaining the detection method under study, the controlled test setup, the observed result, and the defensive lesson. The official PEN-200 lab is the reference for the full practical objective; free public material may not reproduce all of it.
+    - Links: [OffSec PEN-200 learning plans](https://help.offsec.com/hc/en-us/articles/15545672357780-OffSec-PEN-200-Learning-Plan-24-Week)
+- [ ] **The Metasploit Framework.** In the exam you may use it on one target only. About 1 week.
   - Lessons: [Using the Metasploit Framework](https://academy.hackthebox.com/course/preview/using-the-metasploit-framework), [Metasploit Unleashed](https://www.offsec.com/metasploit-unleashed/)
   - References: [Metasploit documentation](https://docs.metasploit.com/)
   - Terms:
     - **Exploit:** Something that takes advantage of a flaw. The flaw is the weak lock, the exploit is the way through it.
     - **Payload:** What runs after an exploit works. The exploit opens the door, the payload is what goes in.
     - **Module:** One ready-made part of Metasploit, such as a scanner or an exploit.
+  - [ ] **Metasploit and post-exploitation workflow** (Attack lab)
+    - Do: Practise auxiliary modules, exploit modules, staged versus non-staged payload concepts, Meterpreter basics, post-exploitation modules, resource scripts, and pivoting in a lab. Check the current exam guide for any restrictions on tool use.
+    - Done when: You can explain the module and payload selected, record the evidence, and repeat the workflow from notes.
+    - Links: [OffSec exam guide](https://help.offsec.com/hc/en-us/articles/360040165632)
 
 ## Level 3: Advanced
 
@@ -1316,7 +1393,7 @@ Test whole networks, catch attackers, secure the cloud and find new kinds of fla
 
 Move between machines and understand a Windows domain.
 
-- [ ] **Active Directory.** Covers three syllabus topics: enumeration, authentication and lateral movement.
+- [ ] **Active Directory.** Covers three syllabus topics: enumeration, authentication and lateral movement. About 4 weeks.
   - Lessons: [Active Directory Enumeration and Attacks](https://academy.hackthebox.com/course/preview/active-directory-enumeration--attacks), [TCM free video courses](https://academy.tcm-sec.com/p/learn-penetration-testing-free)
   - Practice: [Attacktive Directory](https://tryhackme.com/room/attacktivedirectory)
   - References: [ATT&CK Kerberos tickets](https://attack.mitre.org/techniques/T1558/), [ATT&CK lateral movement](https://attack.mitre.org/tactics/TA0008/), [OffSec AD exam preparation](https://help.offsec.com/hc/en-us/articles/4547917816468-OffSec-OSCP-Exam-with-AD-Preparation)
@@ -1328,7 +1405,28 @@ Move between machines and understand a Windows domain.
     - **Kerberoasting:** Requesting a service's ticket and guessing its password offline. Long, managed service passwords stop it.
     - **Lateral movement:** Moving from one computer to another inside a network, like going room to room after entering a building.
     - **Assumed breach:** A test that starts with a normal user's login already given. The OSCP Active Directory set works this way.
-- [ ] **Tunnelling and pivoting.** Not in the main plan. Not confirmed that the Wreath room is still free.
+  - [ ] **Active Directory manual enumeration** (Attack lab)
+    - Do: In a domain lab, enumerate domain users, groups, computers, logged-on users, permissions, service principal names, and domain shares. Use Windows tools and PowerShell/.NET where appropriate.
+    - Done when: Your domain map identifies high-value accounts, hosts, shares, SPNs, and the permissions that deserve further investigation.
+  - [ ] **Active Directory automated enumeration** (Attack lab)
+    - Do: Collect lab domain data with SharpHound and analyse it in BloodHound. Validate interesting paths manually rather than treating every graph edge as exploitable.
+    - Done when: You can explain one plausible path from the starting user to a higher-value account, including each permission dependency.
+    - Links: [BloodHound documentation](https://bloodhound.readthedocs.io/), [SharpHound](https://github.com/SpecterOps/SharpHound)
+  - [ ] **Understand Active Directory authentication** (Learn)
+    - Do: Compare NTLM and Kerberos, cached credentials, service principal names, tickets, and the trust boundaries involved in domain authentication.
+    - Done when: You can draw a simplified Kerberos ticket exchange and explain where NTLM is used in your lab.
+    - Links: [Microsoft Kerberos authentication overview](https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview)
+  - [ ] **Active Directory authentication attacks** (Attack lab)
+    - Do: In a dedicated AD lab, study password attacks, account-option abuse, Kerberos SPN abuse, service-ticket attacks, and the conditions required for credential replication abuse. Record prerequisites and defensive mitigations for each technique.
+    - Done when: You can identify which authentication weakness a lab demonstrates and explain the evidence without testing outside the domain lab.
+  - [ ] **Active Directory lateral movement** (Attack lab)
+    - Do: In a multi-machine domain lab, study WMI, WinRS/WinRM, PsExec, Pass the Hash, Overpass the Hash, and DCOM. For each, record required privileges, network dependencies, and relevant logs.
+    - Done when: You can explain which remote-management or authentication mechanism a lab uses and reconstruct the movement path from evidence.
+    - Links: [Microsoft WinRM documentation](https://learn.microsoft.com/en-us/windows/win32/winrm/portal)
+  - [ ] **Active Directory persistence concepts** (Attack lab)
+    - Do: In a disposable AD domain, study the purpose and detection of Golden Ticket abuse and shadow-copy misuse. Focus on prerequisites, impact, evidence, and remediation; revert the lab after testing.
+    - Done when: You can explain the persistence risk and produce a defender-focused detection and remediation note.
+- [ ] **Tunnelling and pivoting.** Not in the main plan. Not confirmed that the Wreath room is still free. About 2 weeks.
   - Lessons: [Pivoting, Tunneling and Port Forwarding](https://academy.hackthebox.com/course/preview/pivoting-tunneling-and-port-forwarding)
   - Practice: [Wreath](https://tryhackme.com/room/wreath)
   - References: [ATT&CK tunnelling](https://attack.mitre.org/techniques/T1572/), [ATT&CK proxy](https://attack.mitre.org/techniques/T1090/)
@@ -1337,13 +1435,18 @@ Move between machines and understand a Windows domain.
     - **Tunnel:** Carrying one kind of network traffic inside another, like a letter inside a second envelope.
     - **Port forwarding:** Sending traffic that arrives at one port on to a different machine or port.
     - **Segmentation:** Splitting a network into separate zones. It is the main defence against pivoting.
-- [ ] **Client-side attacks, antivirus evasion, and exploit modification.** The main 390-day curriculum does not provide a complete practical course for these topics. The dedicated OSCP completion track below adds structured exercises and identifies where official OffSec lab access may still be needed.
-  - References: [ATT&CK user execution](https://attack.mitre.org/techniques/T1204/), [ATT&CK obfuscated files](https://attack.mitre.org/techniques/T1027/), [Exploit Database manual](https://www.exploit-db.com/searchsploit), [PEN-200 syllabus](https://manage.offsec.com/app/uploads/2026/03/PEN-200_Syllabus.pdf)
-  - Terms:
-    - **Client-side attack:** An attack that targets a person's own program, such as a browser or document viewer, instead of a server.
-    - **Signature:** A known pattern that antivirus looks for. It misses things it has never seen.
-    - **Behaviour detection:** Watching what a program does instead of what it looks like. It covers what signatures miss.
-    - **Proof of concept:** Code published to show that a flaw is real. Read it fully before you trust it, because some copies are fake or harmful.
+  - [ ] **Port redirection and Unix/Linux SSH tunneling** (Attack lab)
+    - Do: In a multi-host lab, practise the purpose of port forwarding, use Socat for a lab port forward, and compare local, remote, and dynamic SSH forwarding. Use a permitted lab route and draw the traffic path.
+    - Done when: You can select the correct forwarding mode for a stated lab scenario and verify which service becomes reachable.
+    - Links: [OpenSSH manual](https://man.openbsd.org/ssh)
+  - [ ] **Windows port forwarding tools** (Attack lab)
+    - Do: In the same isolated lab, understand the roles of Windows OpenSSH, Plink, and Netsh portproxy. Compare their configuration requirements and document how to remove the forwarding rule after the exercise.
+    - Done when: Your diagram and notes show the source, destination, listening port, and cleanup step.
+    - Links: [Microsoft OpenSSH documentation](https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh-overview), [Microsoft Netsh portproxy documentation](https://learn.microsoft.com/en-us/windows-server/networking/technologies/netsh/netsh-interface-portproxy)
+  - [ ] **Advanced HTTP and DNS tunneling concepts** (Attack lab)
+    - Do: In an authorized multi-host lab, study how HTTP tunneling with Chisel and DNS tunneling with dnscat2 work, what network conditions they rely on, and how defenders can detect them. Keep the exercise inside the lab and record the traffic path.
+    - Done when: You can explain the difference between a basic port forward and an application-layer tunnel and identify relevant defensive telemetry.
+    - Links: [Chisel](https://github.com/jpillora/chisel), [dnscat2](https://github.com/iagox86/dnscat2)
 
 ### Phase 5: Detection and response
 
@@ -2304,218 +2407,97 @@ Defend one company end to end, alone.
 Know the rules, practise alone and write it up.
 
 - [ ] **Exam rules and scoring.** Since 1 December 2026 you need 400 on a 100 to 500 scale, not 70 points.
-  - References: [Exam guide](https://help.offsec.com/hc/en-us/articles/360040165632), [Scoring FAQ](https://help.offsec.com/hc/en-us/articles/54589877508884-OSCP-Equated-Scaled-Scoring-FAQ), [Exam FAQ](https://help.offsec.com/hc/en-us/articles/4412170923924-OSCP-Exam-FAQ)
+  - References: [Exam guide](https://help.offsec.com/hc/en-us/articles/360040165632), [Scoring FAQ](https://help.offsec.com/hc/en-us/articles/54589877508884-OSCP-Equated-Scaled-Scoring-FAQ), [Exam FAQ](https://help.offsec.com/hc/en-us/articles/4412170923924-OSCP-Exam-FAQ), [Official topic list](https://help.offsec.com/hc/en-us/articles/38543335188756-OSCP-Body-of-knowledge)
   - Terms:
     - **Scaled score:** A score adjusted for how hard your exam set was, so every candidate meets the same standard.
     - **Proctored:** Someone watches your screen and webcam during the exam.
-- [ ] **Practice machines.** OffSec machines, Linux only, free for 3 hours a day.
-  - Practice: [Proving Grounds Play](https://www.offsec.com/labs/play/)
+- [ ] **Practice machines.** The most important practice for the exam. Proving Grounds Play is free for 3 hours a day but Linux only, so use another platform for Windows. About 8 weeks.
+  - Practice: [Proving Grounds Play](https://www.offsec.com/labs/play/), [Hack The Box Starting Point](https://app.hackthebox.com/starting-point)
+  - References: [LainKusanagi OSCP-like machine list](https://docs.google.com/spreadsheets/d/18weuz_Eeynr6sXFQ87Cd5F0slOj9Z6rt/), [TJ Null machine list](https://docs.google.com/spreadsheets/d/1dwSMIAPIam0PuRBkCiDI88pU3yzrqqHkDtBngUHNCw8/), [IppSec video search](https://ippsec.rocks/)
   - Terms:
     - **Foothold:** The first limited access to a machine. On the exam's standalone machines it is worth 10 of the 20 points.
     - **Shell:** A command line on another computer.
     - **Proof file:** A small text file, local.txt or proof.txt, that shows how far you got.
-- [ ] **Exam-style reports.** Weak documentation can cost all the points for a machine.
-  - Lessons: [Documentation and Reporting](https://academy.hackthebox.com/course/preview/documentation--reporting)
+  - [ ] **Independent Linux machine #1** (Attack lab)
+    - Do: Start an easy Linux machine in PG Play. Work without a walkthrough. Keep a timestamped record of discovery, foothold, privilege escalation, and proof.
+    - Done when: You complete the machine or produce a clear evidence-based write-up of the blocker and next hypotheses.
+  - [ ] **Independent Linux machine #2** (Attack lab)
+    - Do: Choose another Linux PG Play machine at a higher difficulty. Do not read hints until you have exhausted your own enumeration checklist.
+    - Done when: You complete the machine independently and write a concise attack narrative.
+    - Links: [OffSec PG Play access and limits](https://help.offsec.com/hc/en-us/articles/360048613751-Access-PG-Play)
+  - [ ] **Independent Windows machine #1** (Attack lab)
+    - Do: Use a Windows machine in a legitimate training platform. Enumerate services, obtain a foothold, and attempt privilege escalation without walkthroughs.
+    - Done when: Your notes include the full initial-access path and a validated privilege-escalation path, or clearly explain the remaining gap.
+    - Links: [TryHackMe Windows PrivEsc](https://tryhackme.com/room/windows10privesc), [HTB Academy student subscription](https://help.hackthebox.com/en/articles/13465244-getting-the-student-subscription)
+  - [ ] **Independent Windows machine #2** (Attack lab)
+    - Do: Complete a second Windows lab with a different service or misconfiguration path. Start from a clean target and do not reuse a walkthrough.
+    - Done when: You can reproduce the compromise from your own notes and explain why the vulnerability exists.
+  - [ ] **Independent mixed-machine practice** (Attack lab)
+    - Do: Select one Linux and one Windows machine you have not seen before. Work independently and keep a strict time log. Use a lab platform that allows both operating systems; PG Play alone is Linux-only.
+    - Done when: You have two independent write-ups and can identify the step that consumed the most time on each machine.
+  - [ ] **Assemble the pieces: external-to-internal network lab** (Attack lab)
+    - Do: Complete a multi-host challenge that combines public-network enumeration, a public-facing web application, credential discovery, a lab-only client-side access scenario, internal-network enumeration, and an AD attack path. Treat each stage as a permitted lab exercise, not a template for testing real organisations. Start with no hints.
+    - Done when: You have a host map, attack path, proof for each objective, and a written list of dead ends you ruled out.
+    - Links: [OffSec PEN-200 learning plans](https://help.offsec.com/hc/en-us/articles/15545672357780-OffSec-PEN-200-Learning-Plan-24-Week)
+  - [ ] **Machines 1 to 5** (Attack lab)
+    - Do: Pick five easy machines from a list. Try each alone for an hour before you open a hint.
+    - Done when: You have five write-ups, each with the step that slowed you down and what you would check sooner.
+  - [ ] **Machines 6 to 10** (Attack lab)
+    - Do: Pick five easy machines from a list. Try each alone for an hour before you open a hint.
+    - Done when: You have five write-ups, each with the step that slowed you down and what you would check sooner.
+  - [ ] **Machines 11 to 15** (Attack lab)
+    - Do: Pick five machines, at least two of them Windows. Write your own notes before you read any walkthrough.
+    - Done when: You have five write-ups, each with the step that slowed you down and what you would check sooner.
+  - [ ] **Machines 16 to 20** (Attack lab)
+    - Do: Pick five machines, at least two of them Windows. Write your own notes before you read any walkthrough.
+    - Done when: You have five write-ups, each with the step that slowed you down and what you would check sooner.
+  - [ ] **Machines 21 to 25** (Attack lab)
+    - Do: Pick five medium machines, at least three of them Windows. Set a time limit and use no hints.
+    - Done when: You have five write-ups, each with the step that slowed you down and what you would check sooner.
+  - [ ] **Machines 26 to 30** (Attack lab)
+    - Do: Pick five medium machines, at least three of them Windows. Set a time limit and use no hints.
+    - Done when: You have five write-ups, each with the step that slowed you down and what you would check sooner.
+- [ ] **Mock exams.** Use machines you have never seen. Book the real exam only when every check below is true. About 3 weeks.
+  - Practice: [OffSec Proving Grounds Practice (paid)](https://www.offsec.com/labs/practice/)
+  - References: [Exam guide](https://help.offsec.com/hc/en-us/articles/360040165632)
   - Terms:
-    - **Finding:** One problem in a report, with its evidence, impact and fix.
-    - **Remediation:** The steps that fix a problem.
-    - **Reproducible:** Written so clearly that another person can repeat your steps and get the same result.
-
-## OSCP+ Practical Completion Track (37 sessions, including 3 mock assessments)
-
-This is an **additional OSCP-focused track**. It does not replace, renumber, or add days to the 390-day security-engineering curriculum above. Complete Phase 4 before starting the advanced AD and network exercises. Keep all practical work inside the named training platforms, disposable virtual machines, or other systems for which you have explicit permission.
-
-**Official coverage reference:** [OffSec OSCP+ Body of Knowledge](https://help.offsec.com/hc/en-us/articles/38543335188756-OSCP-Body-of-knowledge) and [PEN-200 course overview](https://www.offsec.com/courses/pen-200/). Use the current [OSCP+ Candidate Handbook and exam guide](https://help.offsec.com/hc/en-us/articles/360040165632) for exam rules; do not rely on old forum posts for format or scoring.
-
-**How to use this track:** Each session has a practical deliverable. Spend 60–90 minutes on normal sessions. The three mock assessments are deliberately longer and should be scheduled as separate practice events. Do not mark a topic complete just because you watched a video: complete its lab and save notes/evidence.
-
-**Cost guide:** `Free` means the linked resource has a free access route; room availability can change. `Student plan` means the HTB Academy student subscription is required for the linked Academy module. `OffSec lab` means the most complete practical exercise may require PEN-200 access. PG Play is free for three hours per day and its machines are Linux-only; it is not a replacement for Windows practice.
-
-### Week 1: Reporting, reconnaissance, and vulnerability assessment
-
-- [ ] **OSCP Day 1: Build your penetration-testing notes and report template** (Make)
-  - Do: Create a reusable engagement folder with scope, assumptions, timestamps, commands, screenshots, evidence, findings, remediation, and an executive summary. Practise taking a screenshot and linking it to a numbered step.
-  - Done when: A second person can follow one short lab write-up and reproduce the finding.
-  - Links: [OffSec Body of Knowledge: report writing](https://help.offsec.com/hc/en-us/articles/38543335188756-OSCP-Body-of-knowledge), [Public penetration-testing reports](https://github.com/juliocesarfort/public-pentesting-reports)
-- [ ] **OSCP Day 2: Passive information gathering** (Learn)
-  - Do: In a permitted lab scope, gather domain, DNS, web-server, certificate, and public-source information without directly probing the target. Record which facts are confirmed and which are hypotheses.
-  - Done when: Your notes contain an asset map and explain the difference between passive and active information gathering.
-  - Links: [HTB Academy: Footprinting](https://academy.hackthebox.com/course/preview/footprinting) (Student plan), [OffSec Body of Knowledge](https://help.offsec.com/hc/en-us/articles/38543335188756-OSCP-Body-of-knowledge)
-- [ ] **OSCP Day 3: Active service enumeration** (Attack lab)
-  - Do: Enumerate only a designated lab target. Practise TCP/UDP scanning with Nmap and Netcat, then follow up on DNS, SMB, SMTP, and SNMP services. Record service versions, useful responses, and unanswered questions.
-  - Done when: You have a service-by-service enumeration table and can explain why an initial port scan is not complete enumeration.
-  - Links: [HTB Academy: Network Enumeration with Nmap](https://academy.hackthebox.com/course/preview/network-enumeration-with-nmap) (Student plan), [Nmap reference guide](https://nmap.org/book/man.html), [TryHackMe: Nmap](https://tryhackme.com/room/nmap01) (free-room access may vary)
-- [ ] **OSCP Day 4: Vulnerability scanning and validation** (Attack lab)
-  - Do: Learn scan types, authenticated versus unauthenticated scans, Nessus installation/components/plugins, and Nmap NSE. Where Nessus access is unavailable, use OpenVAS for the practical scan. Compare scanner output with manual service enumeration and reject false positives.
-  - Done when: You have a short report that separates confirmed vulnerabilities from scanner-only leads.
-  - Links: [HTB Academy: Vulnerability Assessment](https://academy.hackthebox.com/course/preview/vulnerability-assessment) (Student plan), [Nmap NSE documentation](https://nmap.org/book/nse.html), [NVD](https://nvd.nist.gov/)
-- [ ] **OSCP Day 5: Locate and assess public exploits** (Attack lab)
-  - Do: For a vulnerable service in a lab, identify candidate public exploits using search engines, Exploit-DB, SearchSploit, and relevant Nmap NSE scripts. Compare affected versions and prerequisites, inspect the source before execution, and record why an exploit is or is not applicable. Never run an unreviewed proof of concept.
-  - Done when: Your notes include the source, affected version, prerequisites, safety concerns, and a reasoned decision to test or reject it.
-  - Links: [Exploit-DB](https://www.exploit-db.com/), [SearchSploit documentation](https://www.exploit-db.com/searchsploit), [OffSec Body of Knowledge](https://help.offsec.com/hc/en-us/articles/38543335188756-OSCP-Body-of-knowledge)
-
-### Week 2: Client-side attacks and exploit modification
-
-- [ ] **OSCP Day 6: Client-side reconnaissance and fingerprinting** (Learn)
-  - Do: Study how to identify the target client environment, application versions, file associations, and relevant security controls before choosing a client-side test. Use only a disposable Windows VM.
-  - Done when: You can explain what client fingerprinting tells you and what it does not prove.
-  - Links: [OffSec Body of Knowledge: Client-Side Attacks](https://help.offsec.com/hc/en-us/articles/38543335188756-OSCP-Body-of-knowledge), [OffSec PEN-200 24-week learning plan](https://help.offsec.com/hc/en-us/articles/15545672357780-OffSec-PEN-200-Learning-Plan-24-Week)
-- [ ] **OSCP Day 7: Microsoft Office client-side attack concepts** (Attack lab)
-  - Do: In an isolated Windows VM, study the security implications of Office documents and macro-enabled files. Use a harmless demonstration that displays a message or opens a benign local application; do not use real malware or send files to other people.
-  - Done when: Your notes explain the attack prerequisites, the user interaction required, and the defensive controls that reduce risk.
-  - Links: [OffSec Body of Knowledge](https://help.offsec.com/hc/en-us/articles/38543335188756-OSCP-Body-of-knowledge), [Microsoft Office macro security](https://learn.microsoft.com/en-us/deployoffice/security/internet-macros-blocked)
-- [ ] **OSCP Day 8: Windows Library files and shortcuts** (Attack lab)
-  - Do: Learn how Windows Library files and shortcuts can be abused in client-side scenarios. Reproduce only a harmless proof of concept in your disposable VM and document the user interaction and resulting process activity.
-  - Done when: You can describe the trust boundary being abused and show the defensive indicators in your notes.
-  - Links: [OffSec Body of Knowledge](https://help.offsec.com/hc/en-us/articles/38543335188756-OSCP-Body-of-knowledge), [Microsoft Windows security documentation](https://learn.microsoft.com/en-us/windows/security/)
-- [ ] **OSCP Day 9: Fix and troubleshoot a web exploit** (Make)
-  - Do: Take a deliberately vulnerable lab proof of concept. Read the code, identify assumptions about URL, parameters, headers, versions, and dependencies, then make it work reliably against the lab or document why it cannot.
-  - Done when: Your modified proof of concept has a clear usage note, a reproducible test, and a record of what you changed.
-  - Links: [OffSec Body of Knowledge: Fixing Exploits](https://help.offsec.com/hc/en-us/articles/38543335188756-OSCP-Body-of-knowledge), [Exploit-DB](https://www.exploit-db.com/)
-- [ ] **OSCP Day 10: Understand and modify a memory-corruption exploit** (Attack lab)
-  - Do: In a purpose-built binary-exploitation lab, review high-level buffer-overflow concepts, target architecture, offsets, compiler requirements, and cross-compilation. Modify a provided lab proof of concept to match the lab's stated environment; do not test it against real services.
-  - Done when: The adapted proof of concept works in the isolated challenge and you can explain the environment-specific changes.
-  - Links: [pwn.college: Binary Exploitation](https://pwn.college/intro-to-cybersecurity/binary-exploitation/), [OffSec Body of Knowledge: Fixing Exploits](https://help.offsec.com/hc/en-us/articles/38543335188756-OSCP-Body-of-knowledge)
-
-### Week 3: Antivirus concepts, password attacks, and privilege escalation
-
-- [ ] **OSCP Day 11: Understand antivirus components and detection engines** (Learn)
-  - Do: Study known versus unknown threats, signatures, heuristics, behavioural detection, on-disk scanning, and in-memory monitoring. Make a comparison table of what each detection approach can and cannot observe.
-  - Done when: You can explain why a file may be missed by one detection method but detected by another.
-  - Links: [OffSec Body of Knowledge: Antivirus Evasion](https://help.offsec.com/hc/en-us/articles/38543335188756-OSCP-Body-of-knowledge), [Microsoft Defender Antivirus documentation](https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus)
-- [ ] **OSCP Day 12: Antivirus-evasion testing in a controlled lab** (Attack lab)
-  - Do: Follow the antivirus testing objectives in the official PEN-200 lab if you have access: compare an authorised manual test method with an approved automated method, and observe how the configured detection engine responds. Use only the isolated, disposable lab and its supplied sample artefacts. Record baseline detections, test configuration, and results; do not deploy samples or attempt to bypass protection on systems outside the lab. A free substitute may cover detection concepts but should not be marked as completing the hands-on evasion objective.
-  - Done when: You have a test record explaining the detection method under study, the controlled test setup, the observed result, and the defensive lesson. The official PEN-200 lab is the reference for the full practical objective; free public material may not reproduce all of it.
-  - Links: [OffSec Body of Knowledge](https://help.offsec.com/hc/en-us/articles/38543335188756-OSCP-Body-of-knowledge), [OffSec PEN-200 learning plans](https://help.offsec.com/hc/en-us/articles/15545672357780-OffSec-PEN-200-Learning-Plan-24-Week)
-- [ ] **OSCP Day 13: Password attacks and password-cracking workflow** (Attack lab)
-  - Do: Practise password testing against lab SSH, RDP, and HTTP POST login services; learn wordlist mutation and hash identification; work with NTLM and Net-NTLMv2 examples, SSH key passphrases, and password-manager key-file concepts. Keep rate limits and lockout rules in mind.
-  - Done when: You can identify the hash type, select an appropriate lab workflow, and document the result without exposing recovered credentials in a public report.
-  - Links: [HTB Academy: Password Attacks](https://academy.hackthebox.com/course/preview/password-attacks) (Student plan), [TryHackMe: Crack the Hash](https://tryhackme.com/room/crackthehash), [TryHackMe: Hydra](https://tryhackme.com/room/hydra)
-- [ ] **OSCP Day 14: Linux privilege escalation — complete enumeration** (Attack lab)
-  - Do: In a lab, perform manual and automated enumeration of users, groups, file permissions, histories, credentials, cron jobs, SUID files, capabilities, sudo rules, and kernel information. Validate every lead manually.
-  - Done when: You can identify and explain a valid privilege-escalation path without relying solely on an automated tool's output.
-  - Links: [HTB Academy: Linux Privilege Escalation](https://academy.hackthebox.com/course/preview/linux-privilege-escalation) (Student plan), [TryHackMe: Linux PrivEsc](https://tryhackme.com/room/linuxprivesc)
-- [ ] **OSCP Day 15: Windows privilege escalation — complete enumeration** (Attack lab)
-  - Do: In a lab, inspect privileges, access controls, sensitive files, PowerShell history, service binaries and DLLs, unquoted paths, scheduled tasks, and other privileged execution paths. Compare manual checks with an automated enumeration tool.
-  - Done when: You can explain the vulnerable configuration, prove the privilege boundary crossed, and recommend a fix.
-  - Links: [HTB Academy: Windows Privilege Escalation](https://academy.hackthebox.com/course/preview/windows-privilege-escalation) (Student plan), [TryHackMe: Windows PrivEsc](https://tryhackme.com/room/windows10privesc)
-
-### Week 4: Independent machines and core post-exploitation
-
-- [ ] **OSCP Day 16: Independent Linux machine #1** (Attack lab)
-  - Do: Start an easy Linux machine in PG Play. Work without a walkthrough. Keep a timestamped record of discovery, foothold, privilege escalation, and proof.
-  - Done when: You complete the machine or produce a clear evidence-based write-up of the blocker and next hypotheses.
-  - Links: [OffSec Proving Grounds Play](https://www.offsec.com/labs/play/) (Free; three hours per day; Linux machines)
-- [ ] **OSCP Day 17: Independent Linux machine #2** (Attack lab)
-  - Do: Choose another Linux PG Play machine at a higher difficulty. Do not read hints until you have exhausted your own enumeration checklist.
-  - Done when: You complete the machine independently and write a concise attack narrative.
-  - Links: [OffSec PG Play access and limits](https://help.offsec.com/hc/en-us/articles/360048613751-Access-PG-Play)
-- [ ] **OSCP Day 18: Independent Windows machine #1** (Attack lab)
-  - Do: Use a Windows machine in a legitimate training platform. Enumerate services, obtain a foothold, and attempt privilege escalation without walkthroughs.
-  - Done when: Your notes include the full initial-access path and a validated privilege-escalation path, or clearly explain the remaining gap.
-  - Links: [TryHackMe Windows PrivEsc](https://tryhackme.com/room/windows10privesc), [HTB Academy student subscription](https://help.hackthebox.com/en/articles/7973133-getting-the-student-subscription)
-- [ ] **OSCP Day 19: Independent Windows machine #2** (Attack lab)
-  - Do: Complete a second Windows lab with a different service or misconfiguration path. Start from a clean target and do not reuse a walkthrough.
-  - Done when: You can reproduce the compromise from your own notes and explain why the vulnerability exists.
-  - Links: [HTB Academy](https://academy.hackthebox.com/), [TryHackMe](https://tryhackme.com/)
-- [ ] **OSCP Day 20: Metasploit and post-exploitation workflow** (Attack lab)
-  - Do: Practise auxiliary modules, exploit modules, staged versus non-staged payload concepts, Meterpreter basics, post-exploitation modules, resource scripts, and pivoting in a lab. Check the current exam guide for any restrictions on tool use.
-  - Done when: You can explain the module and payload selected, record the evidence, and repeat the workflow from notes.
-  - Links: [Metasploit Unleashed](https://www.offsec.com/metasploit-unleashed/), [Metasploit documentation](https://docs.metasploit.com/), [OffSec exam guide](https://help.offsec.com/hc/en-us/articles/360040165632)
-
-### Week 5: Tunneling, pivoting, and Active Directory enumeration
-
-- [ ] **OSCP Day 21: Port redirection and Unix/Linux SSH tunneling** (Attack lab)
-  - Do: In a multi-host lab, practise the purpose of port forwarding, use Socat for a lab port forward, and compare local, remote, and dynamic SSH forwarding. Use a permitted lab route and draw the traffic path.
-  - Done when: You can select the correct forwarding mode for a stated lab scenario and verify which service becomes reachable.
-  - Links: [HTB Academy: Pivoting, Tunneling and Port Forwarding](https://academy.hackthebox.com/course/preview/pivoting-tunneling-and-port-forwarding) (Student plan), [OpenSSH manual](https://man.openbsd.org/ssh)
-- [ ] **OSCP Day 22: Windows port forwarding tools** (Attack lab)
-  - Do: In the same isolated lab, understand the roles of Windows OpenSSH, Plink, and Netsh portproxy. Compare their configuration requirements and document how to remove the forwarding rule after the exercise.
-  - Done when: Your diagram and notes show the source, destination, listening port, and cleanup step.
-  - Links: [Microsoft OpenSSH documentation](https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh-overview), [Microsoft Netsh portproxy documentation](https://learn.microsoft.com/en-us/windows-server/networking/technologies/netsh/netsh-interface-portproxy)
-- [ ] **OSCP Day 23: Advanced HTTP and DNS tunneling concepts** (Attack lab)
-  - Do: In an authorized multi-host lab, study how HTTP tunneling with Chisel and DNS tunneling with dnscat2 work, what network conditions they rely on, and how defenders can detect them. Keep the exercise inside the lab and record the traffic path.
-  - Done when: You can explain the difference between a basic port forward and an application-layer tunnel and identify relevant defensive telemetry.
-  - Links: [HTB Academy: Pivoting, Tunneling and Port Forwarding](https://academy.hackthebox.com/course/preview/pivoting-tunneling-and-port-forwarding) (Student plan), [Chisel](https://github.com/jpillora/chisel), [dnscat2](https://github.com/iagox86/dnscat2)
-- [ ] **OSCP Day 24: Active Directory manual enumeration** (Attack lab)
-  - Do: In a domain lab, enumerate domain users, groups, computers, logged-on users, permissions, service principal names, and domain shares. Use Windows tools and PowerShell/.NET where appropriate.
-  - Done when: Your domain map identifies high-value accounts, hosts, shares, SPNs, and the permissions that deserve further investigation.
-  - Links: [HTB Academy: Active Directory Enumeration and Attacks](https://academy.hackthebox.com/course/preview/active-directory-enumeration--attacks) (Student plan), [TryHackMe: Attacktive Directory](https://tryhackme.com/room/attacktivedirectory)
-- [ ] **OSCP Day 25: Active Directory automated enumeration** (Attack lab)
-  - Do: Collect lab domain data with SharpHound and analyse it in BloodHound. Validate interesting paths manually rather than treating every graph edge as exploitable.
-  - Done when: You can explain one plausible path from the starting user to a higher-value account, including each permission dependency.
-  - Links: [BloodHound documentation](https://bloodhound.readthedocs.io/), [SharpHound](https://github.com/SpecterOps/SharpHound), [OffSec Body of Knowledge](https://help.offsec.com/hc/en-us/articles/38543335188756-OSCP-Body-of-knowledge)
-
-### Week 6: Active Directory authentication, lateral movement, and cloud
-
-- [ ] **OSCP Day 26: Understand Active Directory authentication** (Learn)
-  - Do: Compare NTLM and Kerberos, cached credentials, service principal names, tickets, and the trust boundaries involved in domain authentication.
-  - Done when: You can draw a simplified Kerberos ticket exchange and explain where NTLM is used in your lab.
-  - Links: [OffSec Body of Knowledge](https://help.offsec.com/hc/en-us/articles/38543335188756-OSCP-Body-of-knowledge), [Microsoft Kerberos authentication overview](https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview)
-- [ ] **OSCP Day 27: Active Directory authentication attacks** (Attack lab)
-  - Do: In a dedicated AD lab, study password attacks, account-option abuse, Kerberos SPN abuse, service-ticket attacks, and the conditions required for credential replication abuse. Record prerequisites and defensive mitigations for each technique.
-  - Done when: You can identify which authentication weakness a lab demonstrates and explain the evidence without testing outside the domain lab.
-  - Links: [HTB Academy: Active Directory Enumeration and Attacks](https://academy.hackthebox.com/course/preview/active-directory-enumeration--attacks) (Student plan), [OffSec Body of Knowledge](https://help.offsec.com/hc/en-us/articles/38543335188756-OSCP-Body-of-knowledge)
-- [ ] **OSCP Day 28: Active Directory lateral movement** (Attack lab)
-  - Do: In a multi-machine domain lab, study WMI, WinRS/WinRM, PsExec, Pass the Hash, Overpass the Hash, and DCOM. For each, record required privileges, network dependencies, and relevant logs.
-  - Done when: You can explain which remote-management or authentication mechanism a lab uses and reconstruct the movement path from evidence.
-  - Links: [OffSec Body of Knowledge](https://help.offsec.com/hc/en-us/articles/38543335188756-OSCP-Body-of-knowledge), [Microsoft WinRM documentation](https://learn.microsoft.com/en-us/windows/win32/winrm/portal)
-- [ ] **OSCP Day 29: Active Directory persistence concepts** (Attack lab)
-  - Do: In a disposable AD domain, study the purpose and detection of Golden Ticket abuse and shadow-copy misuse. Focus on prerequisites, impact, evidence, and remediation; revert the lab after testing.
-  - Done when: You can explain the persistence risk and produce a defender-focused detection and remediation note.
-  - Links: [OffSec Body of Knowledge](https://help.offsec.com/hc/en-us/articles/38543335188756-OSCP-Body-of-knowledge), [MITRE ATT&CK: Kerberos tickets](https://attack.mitre.org/techniques/T1558/)
-- [ ] **OSCP Day 30: AWS enumeration and basic cloud exploitation** (Attack lab)
-  - Do: The current PEN-200 course overview also advertises AWS infrastructure enumeration and attacks. Use an intentionally vulnerable cloud lab or a dedicated test account to study identity, exposed storage, permissions, and misconfiguration. Set a billing alert and remove all resources after the exercise.
-  - Done when: You can document the misconfiguration, affected identity/resource, impact, and remediation. Do not use a personal production account or leave lab infrastructure running.
-  - Links: [OffSec PEN-200 overview](https://www.offsec.com/courses/pen-200/), [CloudGoat](https://github.com/RhinoSecurityLabs/cloudgoat), [AWS Free Tier and billing guidance](https://aws.amazon.com/free/)
-
-### Week 7: Integrated assessment and reporting
-
-- [ ] **OSCP Day 31: Assemble the pieces — external-to-internal network lab** (Attack lab)
-  - Do: Complete a multi-host challenge that combines public-network enumeration, a public-facing web application, credential discovery, a lab-only client-side access scenario, internal-network enumeration, and an AD attack path. Treat each stage as a permitted lab exercise, not a template for testing real organisations. Start with no hints.
-  - Done when: You have a host map, attack path, proof for each objective, and a written list of dead ends you ruled out.
-  - Links: [OffSec PEN-200 learning plans](https://help.offsec.com/hc/en-us/articles/15545672357780-OffSec-PEN-200-Learning-Plan-24-Week), [HTB Academy](https://academy.hackthebox.com/), [TryHackMe](https://tryhackme.com/)
-- [ ] **OSCP Day 32: Independent mixed-machine practice** (Attack lab)
-  - Do: Select one Linux and one Windows machine you have not seen before. Work independently and keep a strict time log. Use a lab platform that allows both operating systems; PG Play alone is Linux-only.
-  - Done when: You have two independent write-ups and can identify the step that consumed the most time on each machine.
-  - Links: [HTB Starting Point](https://app.hackthebox.com/starting-point), [TryHackMe](https://tryhackme.com/), [OffSec PG Play](https://www.offsec.com/labs/play/)
-- [ ] **OSCP Day 33: Build the final exam report template** (Make)
-  - Do: Prepare sections for scope, methodology, executive summary, findings, impact, reproduction steps, proof/evidence, remediation, and appendices. Check that every screenshot has a useful filename and is referenced from the relevant step.
-  - Done when: You can turn a completed lab notebook into a concise, reproducible report without inventing missing evidence.
-  - Links: [OffSec Body of Knowledge: report writing](https://help.offsec.com/hc/en-us/articles/38543335188756-OSCP-Body-of-knowledge), [Public penetration-testing reports](https://github.com/juliocesarfort/public-pentesting-reports)
-- [ ] **OSCP Day 34: Mock assessment A — standalone machines** (Exam simulation)
-  - Do: Run a timed assessment on unfamiliar standalone Linux and Windows targets. Use the current official exam guide to set the rules and available time. Do not use walkthroughs or hints.
-  - Done when: You have a time log, proof/evidence, and a report for each target, including honest notes on any incomplete objectives.
-  - Links: [OffSec exam guide](https://help.offsec.com/hc/en-us/articles/360040165632), [OffSec PG Play](https://www.offsec.com/labs/play/)
-- [ ] **OSCP Day 35: Mock assessment B — Active Directory set** (Exam simulation)
-  - Do: Test an unfamiliar multi-machine AD environment from the supplied starting position. Practise the full chain: enumerate, identify an attack path, move laterally, and collect the required proof.
-  - Done when: Your report reconstructs the chain and explains each dependency and evidence point.
-  - Links: [OffSec AD exam preparation](https://help.offsec.com/hc/en-us/articles/4547917816468-OffSec-OSCP-Exam-with-AD-Preparation), [TryHackMe: Attacktive Directory](https://tryhackme.com/room/attacktivedirectory)
-- [ ] **OSCP Day 36: Mock assessment C — full-format simulation** (Exam simulation)
-  - Do: When you can access enough unfamiliar targets, simulate the currently published exam structure: three standalone machines plus an Active Directory set. Follow the current candidate handbook for timing, permitted tools, evidence, and submission rules. This is a practice simulation, not a guarantee of matching the live exam.
-  - Done when: You complete the simulation without hints and can identify which objectives you would prioritise differently next time.
-  - Links: [OffSec PEN-200 course and exam overview](https://www.offsec.com/courses/pen-200/), [OSCP+ Candidate Handbook](https://help.offsec.com/hc/en-us/articles/360040165632)
-- [ ] **OSCP Day 37: Report audit and remediation review** (Make)
-  - Do: Audit all three mock reports. Check that each claim is reproducible, screenshots prove the relevant step, sensitive data is handled appropriately, and remediation is specific. Revisit the two weakest technical areas and repeat one lab in each.
-  - Done when: All reports pass your checklist and you have a short list of remaining weaknesses with a concrete lab for each.
-  - Links: [OffSec Body of Knowledge: report writing](https://help.offsec.com/hc/en-us/articles/38543335188756-OSCP-Body-of-knowledge), [OffSec exam guide](https://help.offsec.com/hc/en-us/articles/360040165632)
-
-### OSCP completion gate
-
-Do not label the roadmap “OSCP-ready” just because all 37 boxes are checked. Before booking an exam, confirm that you can:
-
-- [ ] Enumerate an unfamiliar target methodically and validate findings instead of trusting scanner output.
-- [ ] Obtain and document initial access on unfamiliar Linux and Windows machines.
-- [ ] Escalate privileges on both operating systems and explain the root cause.
-- [ ] Enumerate an AD domain, understand its authentication, and demonstrate an authorised lateral-movement path in a lab.
-- [ ] Use tunneling and pivoting to reach lab-only internal services and explain the network path.
-- [ ] Analyse public exploit code before using it and adapt a lab proof of concept when its assumptions do not match.
-- [ ] Explain the client-side and antivirus objectives, including the limits of any free substitute labs.
-- [ ] Complete timed mocks and produce clear, reproducible reports with sufficient evidence.
-
-**Free-access limitation:** This track maximises free resources, but it cannot honestly promise that every PEN-200 lab objective is fully reproducible for free. OffSec's official Body of Knowledge is the coverage checklist; some practical AV-evasion and exploit-fixing exercises may require official PEN-200 lab access. HTB Academy modules marked “Student plan” are discounted but not free. PG Play is a useful free option, but its current free machines are Linux-only and time-limited. Verify platform access and exam rules before relying on any individual lab.
-
----
+    - **Mock exam:** A practice run under real exam rules: new machines, a clock and no hints.
+  - [ ] **Build the final exam report template** (Make)
+    - Do: Prepare sections for scope, methodology, executive summary, findings, impact, reproduction steps, proof/evidence, remediation, and appendices. Check that every screenshot has a useful filename and is referenced from the relevant step.
+    - Done when: You can turn a completed lab notebook into a concise, reproducible report without inventing missing evidence.
+    - Links: [Public penetration-testing reports](https://github.com/juliocesarfort/public-pentesting-reports)
+  - [ ] **Mock assessment A: standalone machines** (Attack lab)
+    - Do: Run a timed assessment on unfamiliar standalone Linux and Windows targets. Use the current official exam guide to set the rules and available time. Do not use walkthroughs or hints.
+    - Done when: You have a time log, proof/evidence, and a report for each target, including honest notes on any incomplete objectives.
+    - Links: [OffSec PG Play](https://www.offsec.com/labs/play/)
+  - [ ] **Mock assessment B: Active Directory set** (Attack lab)
+    - Do: Test an unfamiliar multi-machine AD environment from the supplied starting position. Practise the full chain: enumerate, identify an attack path, move laterally, and collect the required proof.
+    - Done when: Your report reconstructs the chain and explains each dependency and evidence point.
+    - Links: [OffSec AD exam preparation](https://help.offsec.com/hc/en-us/articles/4547917816468-OffSec-OSCP-Exam-with-AD-Preparation), [TryHackMe: Attacktive Directory](https://tryhackme.com/room/attacktivedirectory)
+  - [ ] **Mock assessment C: full-format simulation** (Attack lab)
+    - Do: When you can access enough unfamiliar targets, simulate the currently published exam structure: three standalone machines plus an Active Directory set. Follow the current candidate handbook for timing, permitted tools, evidence, and submission rules. This is a practice simulation, not a guarantee of matching the live exam.
+    - Done when: You complete the simulation without hints and can identify which objectives you would prioritise differently next time.
+    - Links: [OffSec PEN-200 course and exam overview](https://www.offsec.com/courses/pen-200/)
+  - [ ] **Report audit and remediation review** (Make)
+    - Do: Audit all three mock reports. Check that each claim is reproducible, screenshots prove the relevant step, sensitive data is handled appropriately, and remediation is specific. Revisit the two weakest technical areas and repeat one lab in each.
+    - Done when: All reports pass your checklist and you have a short list of remaining weaknesses with a concrete lab for each.
+  - [ ] Enumerate an unfamiliar target methodically and validate findings instead of trusting scanner output.
+  - [ ] Obtain and document initial access on unfamiliar Linux and Windows machines.
+  - [ ] Escalate privileges on both operating systems and explain the root cause.
+  - [ ] Enumerate an AD domain, understand its authentication, and demonstrate an authorised lateral-movement path in a lab.
+  - [ ] Use tunneling and pivoting to reach lab-only internal services and explain the network path.
+  - [ ] Analyse public exploit code before using it and adapt a lab proof of concept when its assumptions do not match.
+  - [ ] Explain the client-side and antivirus objectives, including the limits of any free substitute labs.
+  - [ ] Complete timed mocks and produce clear, reproducible reports with sufficient evidence.
+- [ ] **Cloud attacks.** An extra. The PEN-200 course teaches AWS, but it is not on OffSec's published OSCP+ topic list. Do it last. About 1 week.
+  - Practice: [flAWS challenge](http://flaws.cloud/)
+  - References: [PEN-200 overview](https://www.offsec.com/courses/pen-200/)
+  - Terms:
+    - **Identity and access management:** The cloud's system for deciding who may do what. Wrong settings here cause many cloud breaches.
+  - [ ] **AWS enumeration and basic cloud exploitation** (Attack lab)
+    - Do: The current PEN-200 course overview also advertises AWS infrastructure enumeration and attacks. Use an intentionally vulnerable cloud lab or a dedicated test account to study identity, exposed storage, permissions, and misconfiguration. Set a billing alert and remove all resources after the exercise.
+    - Done when: You can document the misconfiguration, affected identity/resource, impact, and remediation. Do not use a personal production account or leave lab infrastructure running.
+    - Links: [CloudGoat](https://github.com/RhinoSecurityLabs/cloudgoat), [AWS Free Tier and billing guidance](https://aws.amazon.com/free/)
 
 ## Interview prep: use it any time after week 9
 

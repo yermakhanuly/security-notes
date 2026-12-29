@@ -1,0 +1,281 @@
+# Infrastructure and identity | How real intrusions unfold across a company, and how to break the chain | A full attack-path analysis with a hardening plan
+## How intrusions unfold
+L|The whole chain|Read the penetration testing standard's phases and the Unified Kill Chain.|You can place ten ATT&CK techniques in order.|Testing standard=https://pentest-standard.readthedocs.io/en/latest/ Unified Kill Chain=https://www.unifiedkillchain.com/
+L|Rules of engagement|Learn what written permission must contain, then draft a one-page template.|Your template covers scope, dates, contacts and stop conditions.|Testing standard=https://pentest-standard.readthedocs.io/en/latest/
+B|Read a real intrusion|Pick one DFIR Report article and map it to ATT&CK in Navigator.|You exported a layer with at least ten techniques.|DFIR Report=https://thedfirreport.com/ ATT&CK Navigator=https://mitre-attack.github.io/attack-navigator/
+B|Your public footprint|Search certificate logs for a domain you own, or your own username, and reduce what is exposed.|You removed or fixed at least one thing.|crt.sh=https://crt.sh/ owasp:Attack_Surface_Analysis
+M|Week review: break the chain|For the intrusion you read, name the three cheapest controls that would have stopped it.|Each control names the exact step it breaks.|D3FEND=https://d3fend.mitre.org/
+## Guided machines
+R|Starting Point, part 1|Do two tier 0 machines on Hack The Box.|Both are complete, with a fix for each.|HTB Starting Point=https://app.hackthebox.com/starting-point
+R|Starting Point, part 2|Do two more, reading the official notes only when stuck.|You wrote the root cause of each.|HTB Starting Point=https://app.hackthebox.com/starting-point
+R|Room: Simple CTF|Do the room and record your method, not only the answers.|Your notes show what you tried and why.|TryHackMe: Simple CTF=https://tryhackme.com/room/easyctf
+R|Room: Pickle Rick|Do this web-to-server room.|You can explain which single fix breaks the whole path.|TryHackMe: Pickle Rick=https://tryhackme.com/room/picklerick
+B|Turn attacks into detections|For each machine, write what logs would have shown it.|You have one log source and one signal per machine.|owasp:Logging
+## Windows for security
+L|Windows fundamentals|Learn users, services, the registry and file permissions.|You can explain what a service account is.|Microsoft: service accounts=https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-service-accounts Microsoft: Windows commands=https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands
+L|PowerShell basics|Do the first PowerShell 101 chapters. PowerShell also runs on macOS.|You can filter and sort objects in a pipeline.|PowerShell 101=https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/01-getting-started
+L|Windows event logs|Learn the main logs and logon types.|You can explain events 4624, 4625 and 4688.|Microsoft: event 4624=https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4624 Microsoft: events to monitor=https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/appendix-l--events-to-monitor
+B|Sysmon|Read what each Sysmon event records and study a well-known configuration.|You can name five events and what they reveal.|Sysmon=https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon gh:SwiftOnSecurity/sysmon-config
+B|Search real event logs|Run Hayabusa on a few public sample logs.|You explained three alerts in plain words.|gh:Yamato-Security/hayabusa gh:sbousseaden/EVTX-ATTACK-SAMPLES
+## Active Directory basics
+L|What Active Directory is|Read the overview and draw a domain with users, groups and computers.|You can explain domain, forest and trust.|Microsoft: AD overview=https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview
+L|AD, second pass|Read three introductory articles on AD Security and add group policy to your drawing.|You can explain what a domain controller stores.|AD Security=https://adsecurity.org/
+L|Kerberos|Read the overview and draw the ticket exchange.|You can explain it as a cinema ticket story.|Microsoft: Kerberos=https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview
+L|Common AD weaknesses|Read Microsoft's list of ways attackers get in.|You listed the five that worry you most.|Microsoft: securing AD=https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory
+M|Week review|Write a two-page AD guide for a developer who has never seen it.|It includes both of your drawings.|AD Security=https://adsecurity.org/
+## Identity attacks and their signals
+L|Password spraying|Study the technique, how it is detected and how it is prevented.|You can explain why account lockout alone is not enough.|mt:T1110/003
+L|Kerberoasting|Study the technique page, focusing on detection and mitigation.|You can say which event shows it and which account setting prevents it.|mt:T1558/003
+L|Credential theft|Study the technique and the Windows features that limit it.|You can explain what Credential Guard protects.|mt:T1003 Credential Guard=https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/
+L|Lateral movement|Study remote services and how normal admin work differs from abuse.|You listed three signs of abnormal logons.|mt:T1021
+B|Find it in logs|Use public recorded datasets and find one identity attack in the events.|You have the exact events, with a timeline.|gh:OTRF/Security-Datasets
+## Attack paths
+L|Thinking in graphs|Read how BloodHound models permissions as paths.|You can explain why one group membership can matter so much.|BloodHound=https://bloodhound.specterops.io/get-started/quickstart/community-edition-quickstart
+B|Explore sample data|Load BloodHound's sample dataset and find the shortest path to the top group.|You can name the one edge to remove first.|gh:SpecterOps/BloodHound
+B|Tiered administration|Read Microsoft's privileged access model and design tiers for a small company.|Your design says which accounts may log in where.|Microsoft: access model=https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model
+B|Zero trust|Read sections 2 and 3 of NIST's zero trust paper.|You can explain it without using the word product.|NIST SP 800-207=https://csrc.nist.gov/pubs/sp/800/207/final
+M|Week review: hardening plan|Write a prioritised 90-day AD hardening plan.|Ten actions, ordered by risk reduced per effort.|Microsoft: securing AD=https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory
+## Email and endpoints
+B|Phishing analysis|Do the PhishStrike lab.|The lab is complete and you wrote a user warning.|cd:phishstrike
+B|Email authentication|Learn SPF, DKIM and DMARC, then read the records of three big companies.|You can say which of the three would reject a forged email.|DMARC overview=https://dmarc.org/overview/
+B|A phishing kit from the inside|Do the GrabThePhisher lab.|The lab is complete.|cd:grabthephisher
+L|How endpoint tools see things|Study command and scripting interpreters, the most reported technique.|You can explain why the parent process matters.|mt:T1059 Red Canary report=https://redcanary.com/threat-detection-report/
+B|Endpoint queries|Install osquery on your Mac and write five queries.|One query lists programs that start at login.|osquery=https://osquery.readthedocs.io/en/stable/
+## Persistence and command traffic
+L|Persistence|Study the tactic and pick five common techniques.|You wrote where each leaves a trace.|Persistence tactic=https://attack.mitre.org/tactics/TA0003/
+L|Command and control|Study the tactic from the defender's side.|You can explain beaconing and why jitter makes it harder to see.|Command and control tactic=https://attack.mitre.org/tactics/TA0011/
+B|Hunt for beacons|Do one free threat hunting lab on network traffic.|You can explain which numbers gave it away.|Active Countermeasures labs=https://activecm.github.io/threat-hunting-labs/
+B|Analyse malicious traffic|Do one recorded traffic exercise in Wireshark. Do not open any extracted files.|You wrote the victim, time and indicators.|Traffic exercises=https://www.malware-traffic-analysis.net/training-exercises.html
+M|Week review|Build a table of ten techniques with log source, signal and mitigation.|All ten rows are complete.|ATT&CK=https://attack.mitre.org/
+## Known vulnerabilities
+L|From advisory to risk|Pick one entry from CISA's list and read the vendor advisory and patch notes.|You can explain cause, impact and fix.|CISA KEV=https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+R|One known flaw, locally|Start one older web vulnerability from Vulhub on your Mac, with ports bound to localhost only.|You saw the effect and confirmed the patched version is safe.|gh:vulhub/vulhub
+B|Scan for it|Use Trivy to find the same flaw in the image.|You can explain one false alarm.|gh:aquasecurity/trivy
+B|Prioritise a list|Take 30 scanner results and rank them by exposure, exploitation and impact.|Your top five has reasons a manager would accept.|EPSS=https://www.first.org/epss/
+M|Write a patch policy|Define deadlines by risk, exceptions and how to verify a fix.|It fits on one page.|CIS Controls=https://www.cisecurity.org/controls
+## Safe attack simulation
+L|Purple teaming|Read how Atomic Red Team tests are built.|You can explain why tests should be small.|Atomic Red Team=https://www.atomicredteam.io/ gh:redcanaryco/atomic-red-team
+B|Test one technique|Pick one harmless discovery test and run it in a disposable Linux container.|You have the test, the log and the clean-up step.|gh:redcanaryco/atomic-red-team
+L|Automated emulation|Read how Caldera and public emulation plans work.|You can compare a single test with a full plan.|Caldera=https://caldera.mitre.org/ gh:center-for-threat-informed-defense/adversary_emulation_library
+B|Study one threat group|Read about one group, then choose the five behaviours most relevant to a bank.|Each has a planned detection.|APT29=https://attack.mitre.org/groups/G0016/
+M|Plan a purple exercise|Write a half-day exercise: goals, safe tests, expected alerts and stop rules.|Someone else could run it.|ATT&CK resources=https://attack.mitre.org/resources/
+## Project 4: attack-path report
+M|Design a fictional company|Draw 50 staff, an AD domain, a web shop, a VPN and a cloud account.|Your diagram shows every trust boundary.|owasp:Threat_Modeling
+M|Find the paths|Describe three realistic routes to its customer data, by ATT&CK technique only.|Every step has a technique ID.|ATT&CK=https://attack.mitre.org/
+B|Break the paths|Add one preventive and one detective control per step.|No path survives with all controls in place.|D3FEND=https://d3fend.mitre.org/
+M|Write for two readers|Write one page for executives and four for engineers.|A friend outside tech understands page one.|Public reports=https://github.com/juliocesarfort/public-pentesting-reports
+M|Get feedback|Ask one student, teacher or online peer to review it, and improve it.|You made at least three changes.|Notes repo=https://github.com/
+## Infrastructure checkpoint
+R|One room alone|Do Expose without a walkthrough, for one session only.|You wrote where you got stuck and what you tried.|TryHackMe: Expose=https://tryhackme.com/room/expose
+B|Red team basics for defenders|Do the Red Team Fundamentals room.|You can explain red, blue and purple roles.|TryHackMe: Red Team Fundamentals=https://tryhackme.com/room/redteamfundamentals
+B|Hunting a foothold|Do the Threat Hunting: Foothold room.|You noted three hunting ideas to reuse.|TryHackMe: Hunting Foothold=https://tryhackme.com/room/threathuntingfoothold
+L|Catch-up day|Finish what is open.|Your open list is empty.|HTB Starting Point=https://app.hackthebox.com/starting-point
+M|Checkpoint 4|Explain a complete intrusion aloud, and at each step say how you would see it and stop it.|You did it in ten minutes without notes.|ATT&CK Navigator=https://mitre-attack.github.io/attack-navigator/
+# Detection and response | Find attackers in data, prove it and stop them | A tested detection rule set and a written incident investigation
+## Log analysis with KQL
+L|KQL basics|Do the common operators tutorial.|You can use where, summarize and project.|KQL tutorial=https://learn.microsoft.com/en-us/kusto/query/tutorials/learn-common-operators
+B|First investigation|Play the first recommended KC7 game.|You answered at least ten questions.|KC7 games=https://kc7cyber.com/modules
+B|Finish the case|Complete that game and write a timeline.|The timeline names the first compromised user.|KC7 games=https://kc7cyber.com/modules
+B|A second case|Start another KC7 game and note each query you reuse.|You saved five reusable queries.|KC7 games=https://kc7cyber.com/modules
+M|Week review: query library|Clean your queries and explain each in one line.|Ten queries are in Git.|KQL tutorial=https://learn.microsoft.com/en-us/kusto/query/tutorials/learn-common-operators
+## Log analysis with Splunk
+L|Splunk search|Learn search, stats and timechart from the official tutorial.|You can count events by field over time.|Splunk search tutorial=https://help.splunk.com/en/splunk-enterprise/get-started/search-tutorial
+B|Boss of the SOC, part 1|Make a free account and open the first available event.|You solved five questions.|Boss of the SOC=https://bots.splunk.com/
+B|Boss of the SOC, part 2|Continue the web attack scenario.|Ten are solved, with the search for each.|Boss of the SOC=https://bots.splunk.com/
+B|Boss of the SOC, part 3|Continue with the ransomware scenario.|You can describe the attack in five sentences.|Boss of the SOC=https://bots.splunk.com/ gh:splunk/botsv1
+M|Week review|Translate three of your KQL queries to Splunk.|All three give the same kind of answer.|Splunk detections=https://research.splunk.com/
+## Detection rules with Sigma
+L|Sigma basics|Read how rules are built.|You can explain selection, filter and condition.|Sigma rules=https://sigmahq.io/docs/basics/rules.html
+B|Read good rules|Study five public rules and note how each avoids false alarms.|You explained every filter in one of them.|gh:SigmaHQ/sigma
+B|Write your first rule|Detect one behaviour from the public event samples.|It matches the bad sample.|gh:sbousseaden/EVTX-ATTACK-SAMPLES Sigma guide=https://sigmahq.io/docs/guide/getting-started.html
+B|Convert and run it|Convert your rule to Splunk and KQL, and run it on samples with Chainsaw.|It produces the expected match.|Sigma converter=https://sigconverter.io/ gh:WithSecureOpenSource/chainsaw
+M|Document it|Describe the rule with goal, blind spots, false alarms and response steps.|Another analyst could act on the alert.|gh:palantir/alerting-detection-strategy-framework
+## Detection engineering
+L|What makes a detection strong|Read about the Pyramid of Pain and rank your own rules on it.|You can explain why hashes are weak.|Pyramid of Pain=https://detect-respond.blogspot.com/2013/03/the-pyramid-of-pain.html
+B|Detection as code|Put your rules in Git with a test for each: one bad and one normal sample.|Tests run with one command.|pytest=https://docs.pytest.org/en/stable/getting-started.html
+B|Automate it|Run those tests on every push with GitHub Actions.|A broken rule blocks the merge.|GitHub Actions=https://docs.github.com/en/actions/get-started/quickstart
+B|Compare with professionals|Read three Elastic rules and improve one of yours with what you learn.|The change is explained in your commit.|gh:elastic/detection-rules
+M|Coverage map|Map your rules to ATT&CK and choose the next three gaps by risk.|You can defend why those three come first.|ATT&CK Navigator=https://mitre-attack.github.io/attack-navigator/
+## Network detection
+L|Zeek logs|Learn what the connection, DNS and HTTP logs hold.|You can explain ten fields.|Zeek logs=https://docs.zeek.org/en/current/reference/logs/index.html
+B|Use Zeek|Turn one exercise capture into Zeek logs in a container and find the odd traffic.|You found it from logs alone.|gh:zeek/zeek Traffic exercises=https://www.malware-traffic-analysis.net/training-exercises.html
+L|Suricata rules|Learn the parts of a rule.|You can read a public rule aloud.|Suricata rules=https://docs.suricata.io/en/latest/rules/intro.html
+B|Write network rules|Write two rules and test them on a capture.|Each matches only what it should.|Suricata rules=https://docs.suricata.io/en/latest/rules/intro.html
+B|Network lab|Do the XLMRat lab.|The lab is complete.|cd:xlmrat
+## Incident response
+L|How incidents are handled|Read NIST's current incident response guidance.|You can map it to the six CSF functions.|NIST SP 800-61r3=https://csrc.nist.gov/pubs/sp/800/61/r3/final
+L|Running an incident|Read Google's chapter on incident response.|You can explain the incident commander role.|Google SRE: incidents=https://sre.google/workbook/incident-response/
+B|Write a playbook|Write one for a stolen account: detect, contain, recover, learn.|Each step has an owner and a decision point.|CISA playbooks=https://www.cisa.gov/resources-tools/resources/federal-government-cybersecurity-incident-and-vulnerability-response-playbooks
+B|Tabletop exercise|Run a CISA scenario with one friend.|You wrote down three gaps you discovered.|CISA tabletop packages=https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages
+M|Week review: blameless report|Write a post-incident review for the KC7 or Splunk case.|It blames systems, not people, and has five actions.|Google SRE: postmortems=https://sre.google/sre-book/postmortem-culture/
+## Memory forensics
+L|What memory can show|Read the Volatility basics.|You can explain why memory is collected before shutdown.|Volatility 3=https://volatility3.readthedocs.io/en/latest/
+B|Lab: Reveal|Do the lab using Volatility.|The lab is complete.|cd:reveal
+B|Lab: Ramnit|Do the lab with fewer hints.|The lab is complete.|cd:ramnit
+B|Lab: RedLine|Do the lab and write a timeline.|Your timeline has at least six events.|cd:redline
+M|Week review|Write your own memory analysis checklist.|It fits on one page and you used it once.|Hunt Evil poster=https://www.sans.org/posters/hunt-evil/
+## Disk and Linux forensics
+L|Windows evidence|Learn which common artefacts show that a program ran.|You can name four and what each proves.|Zimmerman tools=https://ericzimmerman.github.io/
+B|Lab: Insider|Investigate a Linux disk.|The lab is complete.|cd:insider
+B|Linux processes|Do the Linux Process Analysis room.|You noted five commands for live response.|TryHackMe: Linux processes=https://tryhackme.com/room/linuxprocessanalysis
+B|A full case, part 1|Start the Stolen Szechuan Sauce case. Check download sizes first and use only what fits your disk.|You have evidence notes and hashes.|Case 001=https://dfirmadness.com/the-stolen-szechuan-sauce/
+B|A full case, part 2|Answer as many case questions as your evidence allows.|Every answer cites its evidence.|Case 001=https://dfirmadness.com/the-stolen-szechuan-sauce/
+## Ransomware and server attacks
+B|Lab: BlueSky, part 1|Start the ransomware lab.|You found how the attacker got in.|cd:bluesky-ransomware
+B|Lab: BlueSky, part 2|Finish it and map it to ATT&CK.|The lab is complete.|cd:bluesky-ransomware
+B|Lab: OpenWire|Investigate an attack on a message server.|The lab is complete.|cd:openwire
+B|Ransomware readiness|Read CISA's guide and score a fictional company.|You listed its five biggest gaps.|CISA: StopRansomware=https://www.cisa.gov/stopransomware/ransomware-guide
+M|Recovery plan|Write a backup and restore plan, then really restore one of your own backups.|A restored file opens correctly.|CISA: StopRansomware=https://www.cisa.gov/stopransomware/ransomware-guide
+## Malware analysis for responders
+B|Lab: Tusk Infostealer|Do the lab.|The lab is complete.|cd:tusk-infostealer
+B|Lab: XWorm, part 1|Start the lab, using only its provided environment or online reports.|You listed its behaviours.|cd:xworm
+B|Lab: XWorm, part 2|Finish the lab.|The lab is complete.|cd:xworm
+B|From report to rule|Write one Sigma and one YARA rule from a public report.|Both have a normal sample they do not match.|DFIR Report=https://thedfirreport.com/
+M|Write an intel summary|Summarise one malware family for a security team in one page.|It ends with actions, not only facts.|MalwareBazaar=https://bazaar.abuse.ch/
+## Threat hunting
+L|Hunting method|Read the Threat Hunter Playbook introduction and learn to start from a hypothesis.|You wrote three testable hypotheses.|Threat Hunter Playbook=https://threathunterplaybook.com/
+B|Hunt 1|Test one hypothesis on a public dataset.|You wrote the result, even if you found nothing.|gh:OTRF/Security-Datasets
+B|Hunt 2|Use counting and rarity to find unusual processes.|You can explain why rare is not the same as bad.|gh:OTRF/Security-Datasets
+L|Collecting at scale|Read how Velociraptor gathers evidence from many machines.|You can explain what an artifact is there.|Velociraptor=https://docs.velociraptor.app/
+M|Turn a hunt into a rule|Convert your best hunt into a tested detection.|It is in your rule repo and passes tests.|gh:SigmaHQ/sigma
+## Automation and AI in the SOC
+M|Alert enrichment|Write a Python tool that adds context to an alert from local files or a free API.|It handles a failed lookup without crashing.|abuse.ch URLhaus=https://urlhaus.abuse.ch/
+M|Safe automation|Add a human approval step and an audit log before any action.|No action can happen without a name attached.|owasp:Logging
+L|Threats to AI systems|Read the OWASP list for LLM applications.|You can explain prompt injection and excessive agency.|OWASP LLM Top 10=https://genai.owasp.org/llm-top-10/
+R|LLM attack labs|Do two labs on LLMs with access to tools.|Both are solved and you wrote the design fix.|Read: Exploiting LLM APIs, functions, and plugins=https://portswigger.net/web-security/llm-attacks#B39F3842C1E9DFA8181047CD685D6B2C ps:exploiting-llm-apis-with-excessive-agency ps:exploiting-vulnerabilities-in-llm-apis
+B|Design a safe triage agent|Write a design for an AI helper that reads untrusted logs with minimal permissions.|The design survives a log line that contains instructions.|owasp:LLM_Prompt_Injection_Prevention
+## Project 5: detection lab
+M|Choose five threats|Pick five techniques that matter to a small company, with reasons.|Each has a data source you really have.|ATT&CK=https://attack.mitre.org/
+B|Build rules 1 to 3|Write, test and document three rules.|All tests pass.|gh:SigmaHQ/sigma
+B|Build rules 4 and 5|Write two behaviour-based rules.|They still work when names and hashes change.|gh:OTRF/Security-Datasets
+B|Measure them|Report precision on normal data and tune the noisiest rule.|You show numbers before and after.|gh:elastic/detection-rules
+M|Publish|Write a README with coverage, limits and test results.|The repo is public and the tests are green.|GitHub Actions=https://docs.github.com/en/actions/get-started/quickstart
+## Detection checkpoint
+B|Timed investigation|Play a new, harder KC7 game with a 60-minute limit.|You produced a timeline within the hour.|KC7 games=https://kc7cyber.com/modules
+B|Finish and brief|Finish the case and record a five-minute spoken briefing.|A non-technical friend understood it.|KC7 games=https://kc7cyber.com/modules
+B|Contribute|Improve a public Sigma rule or its documentation and open a pull request.|The pull request is open.|gh:SigmaHQ/sigma
+L|Catch-up day|Finish what is open.|Your open list is empty.|Splunk detections=https://research.splunk.com/
+M|Checkpoint 5|For ten techniques, state the data source, the rule idea, a false alarm and the first response step.|You did all ten without notes.|ATT&CK=https://attack.mitre.org/
+# Cloud, containers and pipelines | Secure how modern companies build and run software | A hardened deployment with a secure build pipeline
+## Cloud identity
+L|Cloud basics|Read AWS's introduction to IAM and the shared responsibility model.|You can say what the customer must always secure.|AWS IAM=https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html Shared responsibility=https://aws.amazon.com/compliance/shared-responsibility-model/
+L|How permissions are decided|Read the policy evaluation logic and draw it.|You can explain why an explicit deny wins.|AWS policy logic=https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html
+R|flaws.cloud, part 1|Do levels 1 to 3. No AWS account of your own is needed at the start.|You wrote the root cause of each.|flaws.cloud=http://flaws.cloud/
+R|flaws.cloud, part 2|Do levels 4 to 6.|You can explain why the metadata service matters.|flaws.cloud=http://flaws.cloud/
+B|Fix what you found|Write the correct policy or setting for each level.|Every level has a one-line prevention.|AWS security pillar=https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html
+## Cloud attack and defence
+B|flaws2: defender path|Do the defender path, which uses real logs.|You traced the attack through CloudTrail.|flaws2.cloud=http://flaws2.cloud/
+R|flaws2: attacker path|Do the attacker path and compare both sides.|You matched each action to its log.|flaws2.cloud=http://flaws2.cloud/
+R|The Big IAM Challenge|Solve as many of its levels as you can, in the browser.|You can explain each bad policy you met.|The Big IAM Challenge=https://bigiamchallenge.com/ Read: policy conditions=https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition.html
+M|Open an AWS account safely|Choose the free plan, which lasts up to six months and may ask for a payment card. Turn on MFA for root and create a budget alert before anything else. No card? Do the same week on paper with the policy documents.|MFA is on, the budget alert exists and you have no root access keys.|AWS Free Tier=https://aws.amazon.com/free/ Turn on MFA for root=https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-mfa-for-root.html Create a budget=https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-create.html
+B|Build a least-privilege role|Create a private bucket and a role that can only read one folder in it. Delete both when you finish.|The allowed read works and two other calls are denied.|Grant least privilege=https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html Test a policy=https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html Block public access=https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+## Cloud detection
+B|CloudTrail|Learn what an event contains, then find your own actions from last week in the free event history.|You can say who, what, when and from where for one of your own events.|Event history=https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html Read: event fields=https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-record-contents.html
+L|Cloud techniques|Study the cloud ATT&CK matrix.|You chose the five most relevant for a web company.|ATT&CK Cloud=https://attack.mitre.org/matrices/enterprise/cloud/
+B|Read managed detections|Study GuardDuty finding types and pick five.|You wrote a first response for each.|GuardDuty findings=https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_finding-types-active.html
+B|Write cloud rules|Write two Sigma rules for CloudTrail with sample events.|Both pass your tests.|gh:SigmaHQ/sigma
+M|Leaked key playbook|Write what to do in the first hour after a cloud key leaks.|Containment comes before investigation, with commands you can explain.|owasp:Secrets_Management
+## Infrastructure as code
+M|Terraform basics|Create one small free-plan resource from code, change it, then destroy it.|You can explain plan, apply and state, and nothing is left running.|Create infrastructure=https://developer.hashicorp.com/terraform/tutorials/aws-get-started/aws-create Destroy it=https://developer.hashicorp.com/terraform/tutorials/aws-get-started/aws-destroy What state holds=https://developer.hashicorp.com/terraform/language/state
+B|Scan and fix bad examples|Run Checkov on the deliberately bad TerraGoat code. Do not deploy it. Fix three findings.|You explained five findings and three are gone.|gh:bridgecrewio/terragoat gh:bridgecrewio/checkov
+M|Build a secure bucket module|Write a Terraform module for a bucket with encryption, versioning and no public access. Destroy it afterwards.|Checkov passes, or each remaining finding has a written reason.|Build a module=https://developer.hashicorp.com/terraform/tutorials/modules/module-create gh:bridgecrewio/checkov
+B|Write a policy|Write one custom Checkov rule and run Checkov on your module in GitHub Actions.|A bad change to the module fails the pull request.|Checkov custom policies=https://www.checkov.io/3.Custom%20Policies/Custom%20Policies%20Overview.html gh:bridgecrewio/checkov-action
+M|Landing zone design|Design accounts, networks, logging and break-glass access for a small company.|One page and one diagram.|AWS security pillar=https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html
+## Containers
+L|Container risks|Read the cheat sheet and list the ten most important rules.|You can explain why mounting the Docker socket is dangerous.|owasp:Docker_Security
+B|A small safe image|Rebuild one of your apps with a minimal image and no root user.|The image is smaller and has fewer findings.|gh:aquasecurity/trivy Docker: building=https://docs.docker.com/build/building/best-practices/
+B|Know what is inside|Create a software bill of materials for it.|You can answer whether it contains a given library.|gh:anchore/syft
+B|Runtime detection|Read how Falco works and study three default rules.|You can explain what each would catch.|Falco=https://falco.org/docs/getting-started/ gh:falcosecurity/falco
+M|Week review|Write a container standard for a small team.|Every rule can be checked by a tool.|CIS Benchmarks=https://www.cisecurity.org/cis-benchmarks
+## Kubernetes
+L|Kubernetes basics, part 1|Do the first half of the interactive basics.|You can explain pod, deployment and service.|Kubernetes basics=https://kubernetes.io/docs/tutorials/kubernetes-basics/
+L|Kubernetes basics, part 2|Finish it on a small local kind cluster.|Your app runs locally.|kind=https://kind.sigs.k8s.io/docs/user/quick-start/
+R|Kubernetes Goat|Do two scenarios on your local cluster.|Both have a fix written down.|Kubernetes Goat=https://madhuakula.com/kubernetes-goat/ gh:madhuakula/kubernetes-goat
+B|Pod security and network rules|Apply the restricted standard and a default-deny network policy.|A bad pod is refused.|Pod security=https://kubernetes.io/docs/concepts/security/pod-security-standards/ Network policies=https://kubernetes.io/docs/concepts/services-networking/network-policies/
+R|K8s LAN Party|Do the first challenges in the browser.|You can explain what each one abused.|K8s LAN Party=https://k8slanparty.com/ owasp:Kubernetes_Security
+## Pipelines and supply chain
+L|Supply chain risks|Read the SLSA levels.|You can explain provenance.|SLSA=https://slsa.dev/spec/v1.2/
+B|Secure GitHub Actions|Apply the secure use guide to one repo: pinned actions and minimal tokens.|Every action is pinned and the token is read-only.|GitHub: secure use=https://docs.github.com/en/actions/reference/security/secure-use
+R|Pipeline lab|Do one easy scenario in CI/CD Goat if your Mac has enough memory. Otherwise study its write-up.|You can explain the flaw and the fix.|gh:cider-security-research/cicd-goat
+B|Add security checks|Add secret, dependency and code scanning to your pipeline.|A planted fake secret blocks the merge.|gh:gitleaks/gitleaks GitHub security features=https://docs.github.com/en/code-security/getting-started/github-security-features
+B|Sign what you ship|Sign an image and verify the signature before running it.|An unsigned image is refused.|gh:sigstore/cosign
+## Securing AI systems
+R|Indirect prompt injection|Do two labs.|Both are solved.|Read: Indirect prompt injection=https://portswigger.net/web-security/llm-attacks#838DAFCD3F8F5872CB4E43F52866FCEC ps:llm-attacks/lab-indirect-prompt-injection ps:exploiting-insecure-output-handling-in-llms
+R|MCP servers, part 1|Read the topic and do two labs on tool servers.|You can explain why hiding a tool is not protection.|Read: Hidden tools are not restricted tools=https://portswigger.net/web-security/mcp#hidden-tools-are-not-restricted-tools ps:mcp-server-hides-tools-without-restricting-them ps:broken-access-control-in-an-mcp-tool
+R|MCP servers, part 2|Do two more labs.|Both are solved.|Read: Authentication that fails open=https://portswigger.net/web-security/mcp#authentication-that-fails-open ps:mcp-server-authentication-fails-open ps:sql-injection-in-an-mcp-tool
+B|Build a safe MCP server|Build a tiny server with real authorization and strict input checks.|Tests prove a user cannot reach another user's data.|MCP security=https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices
+L|AI threat framework|Explore MITRE ATLAS and map your four labs to it.|Each lab has a technique ID.|MITRE ATLAS=https://atlas.mitre.org/
+## Project 6: secure delivery
+M|Threat model|Model the deployment of one of your apps, from commit to production.|You have a ranked list of ten threats.|owasp:Threat_Modeling owasp:CI_CD_Security
+B|Secure the pipeline|Add scanning, signing and approvals.|A bad commit cannot reach the deploy step.|SLSA=https://slsa.dev/spec/v1.2/
+B|Harden the runtime|Deploy to a local cluster with least privilege.|The strict pod policy accepts it.|Pod security=https://kubernetes.io/docs/concepts/security/pod-security-standards/
+B|Add detection|Send logs somewhere searchable and write three alerts.|You triggered and handled each one.|Falco=https://falco.org/docs/getting-started/
+M|Publish|Write the README with a diagram and the threats you handled.|The repo is public.|OpenSSF Scorecard=https://scorecard.dev/
+## Cloud checkpoint
+B|Cloud Hunting Games|Solve as many challenges as you can in one session.|You wrote a timeline of the case.|Cloud Hunting Games=https://www.cloudhuntinggames.com/
+R|EKS Cluster Games|Try the first challenges.|You can explain each weak permission.|EKS Cluster Games=https://eksclustergames.com/
+L|A second cloud|Learn how Microsoft Entra differs from AWS IAM.|You made a comparison table.|Microsoft Entra=https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra
+L|Catch-up day|Finish what is open, then delete everything left in your AWS account.|Your open list is empty and the AWS bill is zero.|Cloud labs list=https://github.com/iknowjason/Awesome-CloudSec-Labs
+M|Checkpoint 6|Explain how you would secure a new cloud company in its first 30 days.|You can defend the order of every step.|AWS security pillar=https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html
+# Advanced practice | Find new classes of problems and design systems that resist them | Custom analysis rules and a full security architecture
+## Expert web labs, part 1
+R|HTTP/2 smuggling|Read the advanced topic and try one lab.|You can explain the downgrade problem.|Read: H2.CL vulnerabilities=https://portswigger.net/web-security/request-smuggling/advanced#h2-cl-vulnerabilities ps:request-smuggling-h2-cl-request-smuggling
+R|Single-endpoint races|Do two advanced race labs.|You can explain what made the timing reliable.|ps:race-conditions-single-endpoint ps:race-conditions-multi-endpoint
+R|OAuth, advanced|Do two labs.|You wrote the exact check that was missing.|ps:oauth-account-hijacking-via-redirect-uri ps:oauth-stealing-oauth-access-tokens-via-an-open-redirect
+R|JWT, advanced|Do the algorithm confusion lab.|You can explain it to a developer.|Read: Performing an algorithm confusion attack=https://portswigger.net/web-security/jwt/algorithm-confusion#performing-an-algorithm-confusion-attack ps:jwt-authentication-bypass-via-algorithm-confusion
+B|Review checklist|Turn this week into a code review checklist.|Every item is a question with a yes or no answer.|OWASP ASVS=https://asvs.owasp.org/
+## Code review and static analysis
+L|Semgrep|Learn to write a rule.|Your rule finds one bad pattern.|Semgrep rules=https://docs.semgrep.dev/writing-rules/overview
+B|Rules from your own bugs|Write three rules for flaws you fixed in Project 3.|Each has a good and a bad test case.|Semgrep rules=https://docs.semgrep.dev/writing-rules/overview
+L|CodeQL|Learn queries for JavaScript.|You ran one query on your own code.|CodeQL for JavaScript=https://codeql.github.com/docs/codeql-language-guides/codeql-for-javascript/
+B|Follow the data|Write a CodeQL query that tracks input to a dangerous function.|It finds your planted bug.|CodeQL queries=https://codeql.github.com/docs/writing-codeql-queries/codeql-queries/ GitHub Security Lab=https://securitylab.github.com/ctf/
+M|Learn from a real fix|Pick a public advisory in a JS library, read the patch, and write a rule for that pattern.|Your rule finds the old version and not the new.|GitHub advisories=https://github.com/advisories
+## Fuzzing and vulnerability research
+L|How fuzzing works|Read Google's introduction.|You can explain coverage guidance.|gh:google/fuzzing
+B|Fuzz your own parser|Fuzz your Python log analyzer from Project 1.|It ran for 30 minutes and you fixed or explained every crash.|Atheris=https://github.com/google/atheris
+L|Read original research|Read one winner from the yearly top ten web techniques.|You summarised the idea, not only the result.|Top 10 of 2025=https://portswigger.net/research/top-10-web-hacking-techniques-of-2025
+L|How researchers think|Read one Project Zero post slowly.|You wrote down the question that led to the discovery.|Project Zero=https://projectzero.google/
+L|Responsible disclosure|Learn how to report a flaw and what a bug bounty scope allows.|You can explain what you may not test.|Google Bug Hunters=https://bughunters.google.com/learn owasp:Vulnerability_Disclosure
+## Security architecture
+L|Design principles|Read the design chapters of Google's book.|You can explain least privilege, resilience and understandability.|Chapter 5: least privilege=https://google.github.io/building-secure-and-reliable-systems/raw/ch05.html Chapter 6: understandability=https://google.github.io/building-secure-and-reliable-systems/raw/ch06.html Chapter 8: resilience=https://google.github.io/building-secure-and-reliable-systems/raw/ch08.html
+B|Threat modelling in depth|Do Microsoft's module and use STRIDE on a payment flow.|You found at least twelve threats.|Microsoft: threat modeling=https://learn.microsoft.com/en-us/training/modules/tm-introduction-to-threat-modeling/
+B|Design login for a bank|Design login, recovery and session handling using NIST's guidance.|You wrote down what you traded for usability.|NIST SP 800-63-4=https://pages.nist.gov/800-63-4/
+B|Design for failure|Take your design and assume one part is compromised. Limit the damage.|No single failure exposes all customers.|Chapter 9: recovery=https://google.github.io/building-secure-and-reliable-systems/raw/ch09.html NIST SP 800-207=https://csrc.nist.gov/pubs/sp/800/207/final
+M|Decision records|Write three architecture decision records.|Each lists rejected options and why.|ADR templates=https://adr.github.io/
+## Running a security programme
+L|Controls and priorities|Read the CIS Controls and choose the first ten for a small firm.|You can defend what you left out.|CIS Controls=https://www.cisecurity.org/controls
+B|Measure what matters|Define five metrics, such as time to detect and time to patch.|Each one leads to a decision.|NIST CSF=https://www.nist.gov/cyberframework
+L|Learn from big failures|Read one public review of a major breach.|You separated the trigger from the deeper causes.|CISA: review board=https://www.cisa.gov/resources-tools/groups/cyber-safety-review-board-csrb
+B|One-year strategy|Write a one-year plan and budget for your fictional company.|An executive could approve it from page one.|CIS Controls=https://www.cisecurity.org/controls
+M|Defend it|Present it to someone and answer hard questions.|You changed the plan because of a question.|NIST CSF=https://www.nist.gov/cyberframework
+## Expert web labs, part 2
+R|Cache attacks, advanced|Do two implementation flaw labs.|Both are solved.|Read: Unkeyed query string=https://portswigger.net/web-security/web-cache-poisoning/exploiting-implementation-flaws#unkeyed-query-string Read: Cache parameter cloaking=https://portswigger.net/web-security/web-cache-poisoning/exploiting-implementation-flaws#cache-parameter-cloaking ps:web-cache-poisoning-unkeyed-query ps:web-cache-poisoning-param-cloaking
+R|Server-side prototype pollution|Do two advanced labs.|You can explain detection without visible output.|Read: Detecting server-side prototype pollution via polluted property reflection=https://portswigger.net/web-security/prototype-pollution/server-side#7ED3893A6DE7C2F119A558B911153D0F ps:detecting-server-side-prototype-pollution-without-polluted-property-reflection ps:bypassing-flawed-input-filters-for-server-side-prototype-pollution
+R|Combining small flaws|Do the combined cache lab.|You can explain why low-risk findings matter together.|ps:web-cache-poisoning-combining-vulnerabilities
+R|Mystery labs|Solve two at practitioner level without hints.|Both are solved.|Mystery lab=https://portswigger.net/web-security/mystery-lab-challenge
+M|Checkpoint 7|Review a 300-line pull request in an open-source project for security, privately and in writing.|You listed risks, evidence and suggested fixes.|gh:juice-shop/juice-shop
+# Capstone | Defend one company end to end, alone | A public portfolio project and a 20-minute talk
+## Build and model
+M|Define the company|Choose an app of yours as the company's product. Write scope, assets and risks.|One page, agreed with yourself.|NIST CSF=https://www.nist.gov/cyberframework
+M|Threat model it|Cover the app, identity, cloud and pipeline.|Twenty threats, ranked.|owasp:Threat_Modeling
+B|Build the secure version|Set up the app, pipeline and logging locally.|One command starts it.|Docker: learn=https://docs.docker.com/learn/
+B|Harden it|Apply your own checklists from every phase.|Every checklist is done or has a written exception.|OWASP ASVS=https://asvs.owasp.org/
+M|Test plan|Plan which ten techniques you will test and what you expect to see.|Each has a safe test and a stop rule.|gh:redcanaryco/atomic-red-team
+## Test and detect
+R|Assess your own app, part 1|Test access control, login and input handling on your local copy.|Every finding has evidence.|OWASP testing guide=https://wstg.owasp.org/stable/
+R|Assess your own app, part 2|Test configuration, pipeline and containers.|Every finding has a severity you can defend.|CVSS 4.0=https://www.first.org/cvss/v4.0/specification-document
+B|Run the planned tests|Run your ten safe tests and record what was seen.|You have a hit or miss for each.|gh:redcanaryco/atomic-red-team
+B|Close the gaps|Write or fix detections for every miss.|A second run catches at least eight of ten.|gh:SigmaHQ/sigma
+B|Fix the findings|Fix the top findings, with tests.|No high-risk finding is open.|OWASP ASVS=https://asvs.owasp.org/
+## Respond and report
+B|Surprise incident|Ask a friend to choose one of your tests at random, then investigate from logs only.|You found which one, and when it began.|NIST SP 800-61r3=https://csrc.nist.gov/pubs/sp/800/61/r3/final
+M|Incident report|Write the timeline, cause, impact and actions.|Every claim points to a log line.|Google SRE: postmortems=https://sre.google/sre-book/postmortem-culture/
+M|Assessment report|Write the full security report.|It has an executive page and technical detail.|Public reports=https://github.com/juliocesarfort/public-pentesting-reports
+M|Architecture document|Document the design, trade-offs and remaining risks.|You named three risks you chose to accept.|ADR templates=https://adr.github.io/
+M|Peer review|Ask someone more experienced to criticise it.|You fixed their top three points.|Find local events=https://ctftime.org/
+## Publish and choose your specialty
+M|Publish the project|Remove all secrets and publish the repo with a clear README.|A secret scan is clean.|gh:gitleaks/gitleaks
+M|Tell the story|Write a blog post on one hard problem you solved.|It is public.|GitHub Pages=https://docs.github.com/en/pages/quickstart
+M|Give the talk|Present the project for 20 minutes to a club, class or recording.|You have a recording and one lesson.|Notes repo=https://github.com/
+L|Choose your specialty|Look at which days you enjoyed and did best. Pick one area to go deep in.|You wrote down one area and why.|ATT&CK=https://attack.mitre.org/
+M|Day 390|Compare yourself with Day 1, then set your first three expert track goals.|Three goals have dates.|Google Bug Hunters=https://bughunters.google.com/learn

@@ -1,0 +1,49 @@
+Linux privilege escalation|Privilege escalation|Going from a normal user to a more powerful one. Think of a hotel guest who ends up with the master key.
+Linux privilege escalation|Root|The Linux account that can do anything on the machine.
+Linux privilege escalation|SUID|A file setting that makes a program run with its owner's rights instead of yours. Set on the wrong program, it is a risk.
+Linux privilege escalation|Misconfiguration|A mistake in settings, not in code. It is fixed by changing the setting, not by installing a patch.
+Windows privilege escalation|SYSTEM|The most powerful local account on Windows, used by the operating system itself.
+Windows privilege escalation|Service account|An account that a program uses to run in the background. It should have only the rights that program needs.
+Windows privilege escalation|Access token|The badge Windows gives a running program. It says who the program acts for and what it may do.
+Windows privilege escalation|UAC|The Windows prompt that asks before a program gets administrator rights.
+Password attacks|Hash|A one-way fingerprint of a password. Systems store this instead of the password.
+Password attacks|Salt|Random data added before hashing, so two people with the same password get different hashes.
+Password attacks|Brute force|Trying every possible password. Long passwords make this impractical.
+Password attacks|Dictionary attack|Trying a list of likely passwords. Unique, random passwords defeat it.
+Password attacks|Password spraying|Trying one common password on many accounts, to avoid locking any of them.
+Active Directory|Domain|A group of Windows computers and users managed from one place, like one school with one office.
+Active Directory|Domain controller|The server that checks every login in the domain. If it falls, everything falls.
+Active Directory|Kerberos|The login system that gives you tickets, so you do not send your password to every service.
+Active Directory|NTLM|An older Windows login method. It is weaker than Kerberos, so companies try to retire it.
+Active Directory|Kerberoasting|Requesting a service's ticket and guessing its password offline. Long, managed service passwords stop it.
+Active Directory|Lateral movement|Moving from one computer to another inside a network, like going room to room after entering a building.
+Active Directory|Assumed breach|A test that starts with a normal user's login already given. The OSCP Active Directory set works this way.
+Tunnelling and pivoting|Pivot|Using one machine you can reach to talk to another that you cannot reach directly.
+Tunnelling and pivoting|Tunnel|Carrying one kind of network traffic inside another, like a letter inside a second envelope.
+Tunnelling and pivoting|Port forwarding|Sending traffic that arrives at one port on to a different machine or port.
+Tunnelling and pivoting|Segmentation|Splitting a network into separate zones. It is the main defence against pivoting.
+Information gathering|Enumeration|Listing everything a target shows: services, versions, users and shared folders. It is where most of your exam time goes.
+Information gathering|Passive and active|Passive means using public sources without touching the target. Active means contacting it directly, so it can be logged.
+Information gathering|Attack surface|Every place where someone could try to get in. Less of it means less to defend.
+Vulnerability scanning|CVE|The public ID number of one known flaw, such as CVE-2021-44228.
+Vulnerability scanning|CVSS|A score from 0 to 10 for how severe a flaw is. It does not say how risky it is for your company.
+Vulnerability scanning|False positive|An alarm about a problem that is not there. This is why every scanner result is checked by hand.
+The Metasploit Framework|Exploit|Something that takes advantage of a flaw. The flaw is the weak lock, the exploit is the way through it.
+The Metasploit Framework|Payload|What runs after an exploit works. The exploit opens the door, the payload is what goes in.
+The Metasploit Framework|Module|One ready-made part of Metasploit, such as a scanner or an exploit.
+Practice machines|Foothold|The first limited access to a machine. On the exam's standalone machines it is worth 10 of the 20 points.
+Practice machines|Shell|A command line on another computer.
+Practice machines|Proof file|A small text file, local.txt or proof.txt, that shows how far you got.
+Client-side attacks|Client-side attack|An attack that targets a person's own program, such as a browser or document viewer, instead of a server.
+Antivirus evasion|Signature|A known pattern that antivirus looks for. It misses things it has never seen.
+Antivirus evasion|Behaviour detection|Watching what a program does instead of what it looks like. It covers what signatures miss.
+Public exploits|Proof of concept|Code published to show that a flaw is real. Read it fully before you trust it, because some copies are fake or harmful.
+Exam rules and scoring|Scaled score|A score adjusted for how hard your exam set was, so every candidate meets the same standard.
+Exam rules and scoring|Proctored|Someone watches your screen and webcam during the exam.
+Known applications|Default credentials|The username and password a product ships with. They should be changed on day one.
+Known applications|Content management system|Software for running a website, such as WordPress. Old plugins are a common weak point.
+Exam-style reports|Finding|One problem in a report, with its evidence, impact and fix.
+Exam-style reports|Remediation|The steps that fix a problem.
+Exam-style reports|Reproducible|Written so clearly that another person can repeat your steps and get the same result.
+Mock exams|Mock exam|A practice run under real exam rules: new machines, a clock and no hints.
+Cloud attacks|Identity and access management|The cloud's system for deciding who may do what. Wrong settings here cause many cloud breaches.
